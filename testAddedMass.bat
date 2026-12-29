@@ -1,0 +1,1 @@
+.venv\Scripts\python.exe scripts\test_added_mass.py
