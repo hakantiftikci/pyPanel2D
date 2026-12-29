@@ -187,6 +187,7 @@ SUBROUTINE ASSGEN_D(nodes, nodesd, dnodes, dnodesd, nnodes, connect, &
 ! loop over sources of loader elements
       DO l=1,nsigmaperloader
         panelsigma = 0.0
+        panelsigmad = 0.0
         panelsigmad(l) = sigmad(j, l)
         panelsigma(l) = sigma(j, l)
 ! compute induced velocity and induced potential at OSCOLLOC due to panel GLOADER, PANELSIGMA

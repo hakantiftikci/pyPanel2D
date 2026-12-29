@@ -112,9 +112,9 @@ def computeNodeVelocities(C,pref,vref,aref,omega,alpha,gref,glocal,dglocal=None,
     ddglocal:   acceleration of geometry points in moving frame d^2(glocal)/dt^2    
     """
 
-    if dglocal==None:
+    if dglocal is None:
         dglocal = 0.0 * glocal
-    if ddglocal==None:
+    if ddglocal is None:
         ddglocal = 0.0 * glocal
     
     g = ZEROS( glocal.shape )
@@ -231,8 +231,8 @@ def oscillatingMotion(t,X0,V0,A0,H,omega,K,L,Omega):
     cg0[1] = (t13 * t14 * V0 + t13 * t14 * A0 * t + t3 * omega * A0 + t23 * Omega * t24 + 0.2e1 * t27 * t29 + t23 * Omega * t32 * t34 + t27 * t40) / (t24 + 0.2e1 * t29 + t44 + t40);
     cg0[2] = -(t99 + t152) / (t49 + 0.4e1 * t101 + 0.6e1 * t105 + 0.2e1 * t110 + 0.4e1 * t114 + 0.4e1 * t29 * t40 + t122 * t124 + 0.2e1 * t44 * t40 + t68);
 
-    print "_"*30
-    print "cg2",cg2
+    print("_"*30)
+    print("cg2", cg2)
     pref = ARRAY([cg2[0],0.0,cg2[1]])
     vref = ARRAY([cg2[2],0.0,cg2[3]])
     aref = ARRAY([cg2[4],0.0,cg2[5]])

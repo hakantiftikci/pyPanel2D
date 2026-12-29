@@ -7,13 +7,17 @@ This document outlines the Stage 2 code revisions, Python 3 / Meson-F2PY migrati
 - **Build system**: Modern `numpy.f2py` + `meson` / `ninja` (replacing deprecated `distutils` `--fcompiler=gnu95 --compiler=mingw32` `.bat` scripts). See `BUILD_MIGRATION.md` for side-by-side old vs. new commands and Meson usage.
 - **Automatic Differentiation**: `C:\Works\libs\tapenade_3.16` via command line (keep both `ad\tapenade_3.16_raw\` and `ad\tapenade_3.16_mod\` alongside `ad\tapenade_2.2.2_orig\`).
 
-## 2. Deferred Items (Pending Your Review)
-1. **Unsteady Bernoulli / `Cp` convention (`Dphi/Dt` vs. `del phi/del t`)**:
-   - Current `scr2*.py`: `Cp = (0.5*sum(vel**2, 1) + phid) / (0.5*V0**2)` using moving-probe `superpose_d`.
-   - Standard inertial unsteady Bernoulli (zero freestream): $C_p = -(|\mathbf{u}|^2 + 2\dot{\phi})/V_0^2$.
-   - *Action*: Do **not** alter the `Cp` formula until you finish reviewing `paper\UHUK-2008-078.pdf` / `page_0.png`–`page_13.png` and confirm which formulation matches the paper and intended probe motion.
+## 2. Confirmed Theory Decisions & Deferred Items
+1. **Unsteady Bernoulli / `Cp` convention (`∂Φ/∂t` confirmed by UHUK-2008-078)**:
+   - **Eq. (3) (p. 2) & Eq. (18) (p. 8)**: $\frac{p_\infty - p}{\rho} = \frac{(\nabla\Phi)^2}{2} + \frac{\partial\Phi}{\partial t}$ in the **fixed (inertial) frame**.
+   - **Probe derivative**: Pass **`probd = 0`** (`dpoints = 0`) to `superpose_d` so `phid` equals $\left.\frac{\partial\Phi}{\partial t}\right|_{\mathbf{x}}$ rather than the moving-probe material derivative. Add a Stage 2 unit test checking `superpose_d(..., probd=0) == superpose_d(..., probd=v_probe) - dot(vel, v_probe)`.
+   - **Force & `Cp` sign**: **Eq. (25) (p. 12)** integrates $F = -\rho \int \left(\frac{\partial\Phi}{\partial t} + \frac{1}{2}|\nabla\Phi|^2\right)\mathbf{n}\,dS$, giving the added-mass benchmark $F = -\rho\dot{U}\pi a^2 [1, 0]^T$ for an accelerating circle (60 equal panels, $0$–$1\text{ m/s}^2$ and radius $1$–$10$, Figs. 4–5). Verify the combined `Cp` and force-integration signs in `scripts\scr2*.py` so they match Eq. (25) and standard $C_p = (p - p_\infty)/(\tfrac{1}{2}\rho V_0^2)$.
+   - **Paper validation benchmarks (`page_10.png`–`page_13.jpg`)**:
+     - Steady NACA 0012: $C_l$ vs. $\alpha$ ($0^\circ$–$16^\circ$) and $C_p$ at $\alpha = 8^\circ$ vs. XFOIL (Figs. 2–3).
+     - Added mass circle: Figs. 4–5, Eq. (25).
+     - Oscillating NACA 0012 (AGARD-R 702 CT1, $M=0.6$): $\alpha(t) = 2.89^\circ + 2.41^\circ \sin(\omega t)$, plot legend $\kappa = \omega c / (2U_\infty) = 0.0808$ (note: Eq. 26 prints the inverted fraction $2U_\infty/(\omega c)$).
 2. **Fortran module wrapping via F2PY**:
-   - `panelmodule.f90` moves to `snapshots\discarded\` in Stage 1. Converting a Fortran module cleanly via F2PY (modern `meson` + module `.pyf` signatures) will be discussed and prototyped during Stage 2.
+   - `panelmodule.f90` is archived in `snapshots\discarded\`. Converting a Fortran module cleanly via F2PY (modern `meson` + module `.pyf` signatures) will be discussed and prototyped during Stage 2.
 3. **`scr2_doublet.py`**:
    - Currently byte-identical to `scr2.py` (uses source panels instead of doublet panels). Repair is deferred to Stage 2 once the active Python 3 + F2PY build works.
 

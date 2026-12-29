@@ -1,15 +1,12 @@
-import string,pylab
+import matplotlib.pyplot as pylab
 
-fid = file('forcemoment.dat','r')
-lines = fid.readlines()
-fid.close()
+with open('forcemoment.dat','r') as fid:
+    lines = [list(map(float, line.split())) for line in fid if line.strip()]
 
-lines = map(string.split, lines)
-lines = map( lambda x : map(float,x), lines)
-print lines
+print(lines)
 
 def col(l,c):
-    return map( lambda x:x[c], l)
+    return [x[c] for x in l]
 
 fx = col(lines,0)
 fz = col(lines,1)

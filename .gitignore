@@ -1,3 +1,4 @@
 *.o
 *.pyc
 .venv/
+.venv_old

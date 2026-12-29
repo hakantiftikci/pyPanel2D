@@ -1,10 +1,17 @@
+import os, sys
+if hasattr(os, "add_dll_directory") and os.path.isdir(r"C:\PF\msys64\mingw64\bin"):
+    os.add_dll_directory(r"C:\PF\msys64\mingw64\bin")
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+
 import genass2d
 import superpose2d
 import line2d
 import panellib
 import sourcepanel2d
 import numpy
-import pylab
+import matplotlib.pyplot as pylab
 import easymesh
 
 sourcepanel2d.constants.pi = numpy.pi
@@ -13,16 +20,16 @@ sourcepanel2d.constants_d.pid = 0.0
 from panellib import ARRAY,ZEROS,ONES
 
 if False:
-    print dir(genass2d)
-    print dir(line2d)
+    print(dir(genass2d))
+    print(dir(line2d))
 
-    print genass2d.assgen_d.__doc__
+    print(genass2d.assgen_d.__doc__)
 
-    print superpose2d.superpose_d.__doc__
+    print(superpose2d.superpose_d.__doc__)
 
-    ##print line2d.linegeo.__doc__
-    ##print line2d.linegeo_d.__doc__
-    ##print line2d.linegeo_d_d.__doc__
+    ##print(line2d.linegeo.__doc__)
+    ##print(line2d.linegeo_d.__doc__)
+    ##print(line2d.linegeo_d_d.__doc__)
     
 
 # create geometry
@@ -38,8 +45,8 @@ nodes[:,1] = z
 gref = ARRAY([0.0, 0.0, 0.0])
 
 # connectivity
-connect = numpy.zeros((N-1,2), numpy.int)
-connect[:,0] = range(N-1)
+connect = numpy.zeros((N-1,2), int)
+connect[:,0] = list(range(N-1))
 connect[:,1] = numpy.fmod(connect[:,0]+1,N)
 connect += 1
 
@@ -47,8 +54,8 @@ nnodeperloader = 2
 nnodeperloaded = 2
 
 # loaded and loader elements
-iloaded = 1+numpy.array( range(N-1), numpy.int)
-iloader = 1+numpy.array( range(N-1), numpy.int)
+iloaded = 1+numpy.array(list(range(N-1)), int)
+iloader = 1+numpy.array(list(range(N-1)), int)
 
 tloaded = 0.5
 dtloaded = 0.0
@@ -91,7 +98,7 @@ NODES = panellib.XYZ2XZ(NODES)
 dNODES = panellib.XYZ2XZ(dNODES)
 ddNODES = panellib.XYZ2XZ(ddNODES)
 
-print "calling genass2d.assgen_d"
+print("calling genass2d.assgen_d")
 A,Ad,b,bd = genass2d.assgen_d(
     NODES,dNODES,dNODES,ddNODES,
     connect,nnodeperloader,nnodeperloaded,
@@ -102,8 +109,8 @@ A,Ad,b,bd = genass2d.assgen_d(
     finfluence,
     perturbtan,perturbnor)
 
-print "diagonal of A:"
-print numpy.diag(A)
+print("diagonal of A:")
+print(numpy.diag(A))
 
 sigma = numpy.linalg.solve(A,b)
 sigmad = numpy.linalg.solve(A,bd-numpy.dot(Ad,sigma))
@@ -132,9 +139,9 @@ DELTA = PVAL-PREF
 mom = fx*DELTA[:,1]-fy*DELTA[:,0]
 MOM = numpy.sum(mom)
 
-print "FX=",FX
-print "FY=",FY
-print "MOM=",MOM
+print("FX=",FX)
+print("FY=",FY)
+print("MOM=",MOM)
 
 caseno = 999
 if True:
@@ -151,14 +158,14 @@ if True:
     pylab.figure()
     pylab.plot(prob[:,0],sigma,'-+')
     pylab.xlabel('$x$')
-    pylab.ylabel('$\sigma$')
+    pylab.ylabel(r'$\sigma$')
     pylab.axis([pref[0]-4,pref[0]+4,-60,60])
     pylab.savefig('sigma%03d.png'% (caseno,))
 
     pylab.figure()
     pylab.plot(prob[:,0],sigmad,'-+')
     pylab.xlabel('$x$')
-    pylab.ylabel('$d\sigma/dt$')
+    pylab.ylabel(r'$d\sigma/dt$')
     pylab.axis([pref[0]-4,pref[0]+4,-200,200])
     pylab.savefig('dsigma%03d.png' % (caseno,) )
 

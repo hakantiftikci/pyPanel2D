@@ -1,0 +1,1 @@
+fc /L snapshots\runs\set0\forcemoment.dat runs\scr2_1_baseline\forcemoment.dat

@@ -1,5 +1,7 @@
-import subprocess,math,string,numpy
+import os, subprocess, math, numpy
 import superpose2d
+
+_EASYMESH_EXE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "easymesh_gcc2.exe")
 
 
 def offsetGeometry(x,y,d):
@@ -39,21 +41,20 @@ def readEasymeshOutput(casename):
     and outputs nodes, connectivity and markers
     """
     #   .E file
-    fid = file(casename+".e","r")
-    lines = fid.readlines()
-    fid.close()
+    with open(casename+".e","r") as fid:
+        lines = fid.readlines()
 
     n = int(lines[0])
-    data = map(string.split,lines[1:n+1])
+    data = [line.split() for line in lines[1:n+1]]
 
     # first column is index ... is not important to read
     # then comes 9 integers
-    getIntegerPart = lambda x : map(int,x[1:10])
+    getIntegerPart = lambda x : [int(v) for v in x[1:10]]
     # and then comes 2 reals
-    getRealPart = lambda x : map(float, x[10:12])
+    getRealPart = lambda x : [float(v) for v in x[10:12]]
 
-    integerPart = numpy.array(map(getIntegerPart, data))
-    realPart = numpy.array(map(getRealPart, data))
+    integerPart = numpy.array([getIntegerPart(row) for row in data])
+    realPart = numpy.array([getRealPart(row) for row in data])
 
     connect = integerPart[:,0:3]
     centers = realPart.copy()
@@ -61,21 +62,20 @@ def readEasymeshOutput(casename):
 
     # _____________________________________________
     #   .N file
-    fid = file(casename+".n","r")
-    lines = fid.readlines()
-    fid.close()
+    with open(casename+".n","r") as fid:
+        lines = fid.readlines()
 
     n = int(lines[0])
-    data = map(string.split,lines[1:n+1])
+    data = [line.split() for line in lines[1:n+1]]
 
     # first column is index ... is not important to read
     # then comes 2 real
-    getRealPart = lambda x : map(float, x[1:3])
+    getRealPart = lambda x : [float(v) for v in x[1:3]]
     # and then comes 1 integer
-    getIntegerPart = lambda x : map(int,x[3])
+    getIntegerPart = lambda x : int(x[3])
 
-    integerPart = numpy.array(map(getIntegerPart, data))
-    realPart = numpy.array(map(getRealPart, data))
+    integerPart = numpy.array([getIntegerPart(row) for row in data])
+    realPart = numpy.array([getRealPart(row) for row in data])
 
     nodes = realPart.copy()
     markers = integerPart.copy()
@@ -88,11 +88,11 @@ def renderOnEasymesh(casename,caseno,NODE,dNODE,sigma,sigmad,finfluence,connect,
     VEL,dVEL,PHI,dPHI = superpose2d.superpose_d(finfluence,
                                                 NODE,dNODE,
                                                 connect, iloader,
-                                                numpy.reshape(sigma,(len(sigma)/nsigmaperpanel,nsigmaperpanel)),
-                                                numpy.reshape(sigmad,(len(sigmad)/nsigmaperpanel,nsigmaperpanel)),
+                                                numpy.reshape(sigma,(len(sigma)//nsigmaperpanel,nsigmaperpanel)),
+                                                numpy.reshape(sigmad,(len(sigmad)//nsigmaperpanel,nsigmaperpanel)),
                                                 meshnodes,0*meshnodes,nnodeperpanel)  # ,[nnode,nele,nmaxnode,nprob,nelesub,nsigmaperel,finduced_d_extra_args]
 
-    tpf = file(casename+'_%03d.dat' % (caseno,),'w')
+    tpf = open(casename+'_%03d.dat' % (caseno,),'w')
     tpf.write('"VARIABLES= "x", "y", "phi", "dphi", "u", "v", "du", "dv"\n')
     tpf.write('ZONE N=%d E=%d  F=FEPOINT  ET=TRIANGLE\n' % (meshnodes.shape[0],meshconnect.shape[0]))
 
@@ -118,7 +118,7 @@ def genEasymesh(geos,domx,domy,innerds,outerds):
         
     nsegment = npoint    
 
-    fid = file('easymesh.d','w')
+    fid = open('easymesh.d','w')
     fid.write( "%d\n" % (npoint+4,) )
 
     
@@ -156,8 +156,8 @@ def genEasymesh(geos,domx,domy,innerds,outerds):
 
     fid.close()
 
-    print "calling easymesh"
-    subprocess.call(["easymesh_gcc2.exe", "easymesh.d"])
-    print "easymesh finished"
+    print("calling easymesh")
+    subprocess.call([_EASYMESH_EXE, "easymesh.d"])
+    print("easymesh finished")
 
     

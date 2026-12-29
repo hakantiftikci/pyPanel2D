@@ -55,7 +55,7 @@ subroutine LINDOULOC(x1,x2,x,z,mu1,u,w,phi)
 	real*8 :: pi
 	common /constants/ pi
 
-	real*8 :: fac,r1sqr,r2sqr,theta1,theta2,zc
+	real*8 :: fac,r1sqr,r2sqr,theta1,theta2
 
 	fac = mu1/(4*pi)
 
@@ -69,8 +69,8 @@ subroutine LINDOULOC(x1,x2,x,z,mu1,u,w,phi)
 		return
 	end if
 
-	theta1 = atan2(zc,x-x1)
-	theta2 = atan2(zc,x-x2)
+	theta1 = atan2(z,x-x1)
+	theta2 = atan2(z,x-x2)
 
 	u = -2*fac*(theta2-theta1)+mu1*x2*z/(2*pi*r2sqr)
 	w = -fac*log(r2sqr/r1sqr)+2*fac*x1*(x-x1)/r1sqr-2*fac*x2*(x-x2)/r2sqr

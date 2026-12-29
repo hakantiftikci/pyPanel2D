@@ -22,15 +22,15 @@ subroutine CONVORLOC(x1,x2,x,z,gamma,u,w,phi)
 	common /constants/ pi
 
 
-	real*8 :: fac,r1sqr,r2sqr,theta1,theta2,zc
+	real*8 :: fac,r1sqr,r2sqr,theta1,theta2
 
 	fac = gamma/(2*pi)
 
-	theta1 = atan2(zc,x-x1)
-	theta2 = atan2(zc,x-x2)
+	theta1 = atan2(z,x-x1)
+	theta2 = atan2(z,x-x2)
 
-	r1sqr = (x-x1)**2+zc**2
-	r2sqr = (x-x2)**2+zc**2
+	r1sqr = (x-x1)**2+z**2
+	r2sqr = (x-x2)**2+z**2
 
 	if ((r1sqr==0.0) .or. (r2sqr==0.0)) then
 		u = 0
@@ -56,7 +56,7 @@ subroutine LINVORLOC(x1,x2,x,z,gamma1,u,w,phi)
 	real*8 :: pi
 	common /constants/ pi
 
-	real*8 :: fac,r1sqr,r2sqr,theta1,theta2,zc
+	real*8 :: fac,r1sqr,r2sqr,theta1,theta2
 
 	fac = gamma1/(4*pi)
 
@@ -70,8 +70,8 @@ subroutine LINVORLOC(x1,x2,x,z,gamma1,u,w,phi)
 		return
 	end if
 
-	theta1 = atan2(zc,x-x1)
-	theta2 = atan2(zc,x-x2)
+	theta1 = atan2(z,x-x1)
+	theta2 = atan2(z,x-x2)
 
 	u = -fac*(z*log(r1sqr/r2sqr)-2*x*(theta2-theta1))
 	w = -2*fac*(x*log(r1sqr/r2sqr)/2.0+(x1-x2)+z*(theta2-theta1))
@@ -185,19 +185,19 @@ SUBROUTINE CONVORLOC_D(x1, x2, x2d, x, xd, z, zd, gamma, gammad, u, ud, &
   COMMON /constants/ pi
   COMMON /constants_d/ pid
   REAL*8 :: fac, facd, r1sqr, r1sqrd, r2sqr, r2sqrd, theta1, theta1d, &
-&  theta2, theta2d, zc
+&  theta2, theta2d
   INTRINSIC ATAN2, LOG
 ! dimension(:), 
   facd = gammad/(2*pi)
   fac = gamma/(2*pi)
-  theta1d = -(xd*zc/(zc**2+(x-x1)**2))
-  theta1 = ATAN2(zc, x - x1)
-  theta2d = -((xd-x2d)*zc/(zc**2+(x-x2)**2))
-  theta2 = ATAN2(zc, x - x2)
-  r1sqrd = 2*(x-x1)*xd
-  r1sqr = (x-x1)**2 + zc**2
-  r2sqrd = 2*(x-x2)*(xd-x2d)
-  r2sqr = (x-x2)**2 + zc**2
+  theta1d = (zd*(x-x1)-xd*z)/(z**2+(x-x1)**2)
+  theta1 = ATAN2(z, x - x1)
+  theta2d = (zd*(x-x2)-(xd-x2d)*z)/(z**2+(x-x2)**2)
+  theta2 = ATAN2(z, x - x2)
+  r1sqrd = 2*(x-x1)*xd + 2*z*zd
+  r1sqr = (x-x1)**2 + z**2
+  r2sqrd = 2*(x-x2)*(xd-x2d) + 2*z*zd
+  r2sqr = (x-x2)**2 + z**2
   IF (r1sqr .EQ. 0.0 .OR. r2sqr .EQ. 0.0) THEN
     u = 0
     w = 0
