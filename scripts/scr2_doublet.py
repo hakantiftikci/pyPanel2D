@@ -9,13 +9,13 @@ import genass2d
 import superpose2d
 import line2d
 import panellib
-import sourcepanel2d
+import doubletpanel2d
 import numpy
 import matplotlib.pyplot as pylab
 import easymesh
 
-sourcepanel2d.constants.pi = numpy.pi
-sourcepanel2d.constants_d.pid = 0.0
+doubletpanel2d.constants.pi = numpy.pi
+doubletpanel2d.constants_d.pid = 0.0
 
 from panellib import ARRAY,ZEROS,ONES
 
@@ -67,7 +67,7 @@ sigmad = ZEROS((N-1,))
 sigmad = numpy.reshape(sigmad, (N-1,1))
 
 fgeometry = line2d.linegeo_d_d
-finfluence = sourcepanel2d.sourcepanel_d
+finfluence = doubletpanel2d.doubletpanel_d
 perturbtan = 0.0
 perturbnor = -0.0000000001
 
