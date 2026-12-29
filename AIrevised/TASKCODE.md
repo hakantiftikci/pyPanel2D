@@ -52,83 +52,66 @@ $OUT = ".\ad\tapenade_3.16_raw"
 ### 4.1 `line2d.f90` — `linegeo` -> `linegeo_d`
 Original header: `variations of output variables: tangent length normal point` w.r.t. `t v`.
 
-```powershell
-& $TAPENADE -d -head "linegeo(t v)/(tangent length normal point)" `
-  -O "$OUT\AD_line2d" `
-  "$SRC\line2d.f90"
+> **Tapenade 3.16 syntax note**: `-head` requires **`"proc(dependent_outputs)/(independent_inputs)"`** and forward slashes on Windows. See `build\run_tapenade_3_16.bat` for the working `cmd.exe` implementation.
+
+```bat
+"%TAPENADE%" -d -head "linegeo(tangent length normal point)/(t v)" ^
+  -O "%OUT%/AD_line2d" ^
+  "%SRC%/line2d.f90"
 ```
 
 ### 4.2 `linegeo_d` -> `linegeo_d_d` (second tangent derivative)
-Original header: `variations of output variables: pointd normald tangentd lengthd` w.r.t. `t v vd td`.
-
-```powershell
-& $TAPENADE -d -head "linegeo_d(t v vd td)/(pointd normald tangentd lengthd)" `
-  -O "$OUT\AD_line2d_d" `
-  "$OUT\AD_line2d\linegeo_d.f90"
+```bat
+"%TAPENADE%" -d -head "linegeo_d(pointd normald tangentd lengthd)/(t v vd td)" ^
+  -O "%OUT%/AD_line2d_d" ^
+  "%OUT%/AD_line2d/line2d_d.f90"
 ```
 
 ### 4.3 `sourcepanel2d.f90` — `sourcepanel` -> `sourcepanel_d`
-Original header: `variations of output variables: vel phi` w.r.t. `g p sigma`. (Includes `panelgeometryaux.f90` so `panelgeometry_d` is differentiated cleanly.)
-
-```powershell
-& $TAPENADE -d -head "sourcepanel(g p sigma)/(vel phi)" `
-  -O "$OUT\AD_sourcepanel" `
-  "$SRC\sourcepanel2d.f90" "$SRC\panelgeometryaux.f90"
+```bat
+"%TAPENADE%" -d -head "sourcepanel(vel phi)/(g p sigma)" ^
+  -O "%OUT%/AD_sourcepanel" ^
+  "%SRC%/sourcepanel2d.f90" "%SRC%/panelgeometryaux.f90"
 ```
 
 ### 4.4 `doubletpanel2d.f90` — `doubletpanel` -> `doubletpanel_d`
-Original header: `variations of output variables: vel phi` w.r.t. `g p mu`.
-
-```powershell
-& $TAPENADE -d -head "doubletpanel(g p mu)/(vel phi)" `
-  -O "$OUT\AD_doubletpanel" `
-  "$SRC\doubletpanel2d.f90" "$SRC\panelgeometryaux.f90"
+```bat
+"%TAPENADE%" -d -head "doubletpanel(vel phi)/(g p mu)" ^
+  -O "%OUT%/AD_doubletpanel" ^
+  "%SRC%/doubletpanel2d.f90" "%SRC%/panelgeometryaux.f90"
 ```
 
 ### 4.5 `vortexpanel2d.f90` — `vortexpanel` -> `vortexpanel_d`
-Original header: `variations of output variables: vel phi` w.r.t. `g p gamma`.
-
-```powershell
-& $TAPENADE -d -head "vortexpanel(g p gamma)/(vel phi)" `
-  -O "$OUT\AD_vortexpanel" `
-  "$SRC\vortexpanel2d.f90" "$SRC\panelgeometryaux.f90"
+```bat
+"%TAPENADE%" -d -head "vortexpanel(vel phi)/(g p gamma)" ^
+  -O "%OUT%/AD_vortexpanel" ^
+  "%SRC%/vortexpanel2d.f90" "%SRC%/panelgeometryaux.f90"
 ```
 
 ### 4.6 `genass2d.f90` — `assgen` -> `assgen_d`
-Original header: `variations of output variables: a b` w.r.t. `sigma nodes dnodes`.
-Note from `genass2d_d.msg`: Tapenade emits `(AD09)` warnings asking for differentials of callback arguments `fgeometry` and `finfluence`. Copy the generated output to `ad\tapenade_3.16_mod\AD_assgen2d\` before re-applying any required callback-signature patches (and document every manual line diff against `ad\tapenade_3.16_raw\`).
-
-```powershell
-& $TAPENADE -d -head "assgen(sigma nodes dnodes)/(a b)" `
-  -O "$OUT\AD_assgen2d" `
-  "$SRC\genass2d.f90"
+```bat
+"%TAPENADE%" -d -head "assgen(a b)/(sigma nodes dnodes)" ^
+  -O "%OUT%/AD_assgen2d" ^
+  "%SRC%/genass2d.f90"
 ```
 
 ### 4.7 `superpose2d.f90` — `superpose` -> `superpose_d`
-Original header: `variations of output variables: vel phi` w.r.t. `sigma nodes prob`.
-Note from `superpose2d_d.msg`: Tapenade emits `(AD09)` asking for the differential of callback `finfluence`. Adapt in `ad\tapenade_3.16_mod\AD_superpose2d\` after inspecting the raw output.
-
-```powershell
-& $TAPENADE -d -head "superpose(sigma nodes prob)/(vel phi)" `
-  -O "$OUT\AD_superpose2d" `
-  "$SRC\superpose2d.f90"
+```bat
+"%TAPENADE%" -d -head "superpose(vel phi)/(sigma nodes prob)" ^
+  -O "%OUT%/AD_superpose2d" ^
+  "%SRC%/superpose2d.f90"
 ```
 
 ### 4.8 Optional Diff Step (2.2.2 vs. 3.16)
-Before replacing any routine used by the solver, compare the original Tapenade 2.2.2 file with the regenerated 3.16 output:
+Completed — Tapenade 3.16 inserts `panelsigmad = 0.0_8` automatically in `assgen_d` and fixes `indphi`/`indphid` to scalars (zero `DF03`/`TC30` warnings in `build\tapenade_3_16_log.txt`).
 
-```powershell
-git diff --no-index ".\ad\tapenade_2.2.2_orig\AD_sourcepanel\sourcepanel_d.f90" `
-                    ".\ad\tapenade_3.16_raw\AD_sourcepanel\sourcepanel_d.f90"
-```
-
-> **Note**: Exact `tapenade.bat` flag syntax (e.g., `-O` vs. `-o`, `-head` quoting on Windows PowerShell) should be smoke-tested on `line2d.f90` first with your local `C:\Works\libs\tapenade_3.16` installation.
-
-## 5. Stage 2 Execution Order
-1. Verify `C:\PF\anaconda3\python.exe`, `numpy`, `meson`, `ninja`, and a working Fortran compiler (`gfortran` / MinGW-w64) per `BUILD_MIGRATION.md`.
-2. Build **unmodified** Fortran sources via Meson/F2PY to establish a baseline against `snapshots\runs\set0\`.
-3. Port Python scripts (`scripts\*.py`) to Python 3 and run a regression check against `snapshots\runs\set0\forcemoment.dat`.
-4. Fix High-priority bugs (`zc`, `panelsigmad`, `indphi`), rebuild, and re-verify.
-5. Regenerate AD files with Tapenade 3.16 into `ad\tapenade_3.16_raw\`, patch callbacks in `ad\tapenade_3.16_mod\`, and diff against `ad\tapenade_2.2.2_orig\`.
-6. Resolve the $D\phi/Dt$ vs. $\partial\phi/\partial t$ Bernoulli question once you finish reviewing the paper.
-7. Fix `scr2_doublet.py` and prototype modern Fortran-module wrapping via F2PY.
+## 5. Stage 2 Execution Order (Status)
+1. [x] Verify Python 3.13.0, NumPy 2.6.0, Meson 1.13.1, Ninja 1.13.2, and GCC/gfortran 15.2.0 (`BUILD_MIGRATION.md`).
+2. [x] Build unmodified Fortran sources via Meson/F2PY (`snapshots\compiled\set1_originalcode\`).
+3. [x] Port Python scripts (`scripts\*.py`) to Python 3 and confirm `scr2_1.py` parity (`FC: no differences encountered`).
+4. [x] Fix High-priority bugs (`zc`, `panelsigmad`, `CONVORLOC_D` `zd` terms), rebuild, and re-verify (FD checks pass to `~1e-9`–`1e-11`).
+5. [x] Regenerate AD files with Tapenade 3.16 (`build\run_tapenade_3_16.bat`) and diff against `ad\tapenade_2.2.2_orig\`.
+6. [x] Resolve $\partial\Phi/\partial t$ (`probd = 0`) and validate added-mass circle (`scripts\test_added_mass.py`, `2.168%`–`2.177%`).
+7. [x] Fix `scr2_doublet.py`, create single `build\meson.build` (dynamic + static), and write `AIrevised\F2PY_MODULES_GUIDE.md`.
+8. [x] Validate steady NACA 0012 (`scripts\test_naca0012.py`, Hess–Smith: `Cl_press = 0.9611` / `Cl_KJ = 0.9696` / `Cp_min = -4.2163` at $8^\circ$).
+9. [x] Run oscillating NACA 0012 (`testNACA0012_osc.bat` → `scripts\test_naca0012_osc.py`, AGARD-R 702 CT1, Eq. 26 / Fig. 6): `scripts\OscillatingNACA0012Outputs.txt` confirmed period 3 `alpha` $\in [0.48^\circ, 5.30^\circ]$, `Cl_KJ` $\in [0.0991, 0.6004]$, mean-$\alpha$ ascending `0.3068` vs. descending `0.3925` (counter-clockwise hysteresis loop width `+0.0856`).

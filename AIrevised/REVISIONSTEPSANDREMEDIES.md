@@ -80,8 +80,31 @@ This document logs the concrete steps completed during Stage 1 (folder restructu
 | Output file naming (`line2d_d.f90` vs. `linegeo_d.f90`) | Tapenade 3.16 CLI names output after the input file rather than the routine name. | Added `if exist` check for `line2d_d.f90` in step 2. |
 | Result (`build\tapenade_3_16_log.txt`) | All 7 AD outputs generated under `ad\tapenade_3.16_raw\`. | **Zero `DF03` uninitialized-variable warnings** and **zero `TC30` type mismatches**. Original Tapenade 2.2.2 outputs remain untouched in `ad\tapenade_2.2.2_orig\`. *(Note: step 2 differentiated `linegeo_d0` because `src\line2d.f90` already defines `linegeo_d`.)* |
 
-## 8. Remaining Planned Items
-1. Diff `ad\tapenade_2.2.2_orig\` vs. `ad\tapenade_3.16_raw\` (isolate manual patches in `genass2d.f90` / `superpose2d.f90`).
-2. Create a single `build\meson.build` (and evaluate optional static MinGW runtime linking).
-3. Study wrapping Fortran 90 modules via F2PY (evaluating `snapshots\discarded\panelmodule.f90` patterns).
-4. Run NACA 0012 steady & oscillating validation cases from `UHUK-2008-078` (Figs. 2–3, 6).
+## 8. Completed Follow-Up Items
+
+### 8.1 Tapenade 2.2.2 vs. 3.16 Diff
+- Confirmed Tapenade 3.16 automatically inserts `panelsigmad = 0.0_8` in `assgen_d` (matching our manual fix) and fixes `indphi`/`indphid` to scalars (vs. 2.2.2's buggy rank-1 arrays).
+- Zero `DF03` uninitialized-variable warnings and zero `TC30` type mismatches in `build\tapenade_3_16_log.txt`.
+
+### 8.2 Single `build\meson.build` (Dynamic & Static Runtime Linking)
+- Added `build\meson.build`, `build\meson_options.txt` (`static_runtime` boolean, default `false`), and `build\meson_build.bat` (builds `build\builddir_dyn\` and `build\builddir_static\`).
+- Both dynamic and static builds completed **51/51 Ninja targets** and passed `All 6 Meson extensions imported OK`. User copied static `.pyd` binaries to `snapshots\compiled\set3_mesonsingle_static\`.
+
+### 8.3 F2PY Fortran 90 Module Study
+- Documented modern F2PY + Meson module wrapping (`-f2pywrappers2.f90`, `parameter` instead of `COMMON`, `SELECT CASE (panel_kind)` instead of callbacks) in `AIrevised\F2PY_MODULES_GUIDE.md`.
+
+### 8.4 Steady NACA 0012 Validation (`scripts\test_naca0012.py`, UHUK-2008-078 Figs. 2–3)
+- **Initial run (`scripts\NACA0012Output.txt`)**: pure constant-strength vortex panel with exterior Neumann BC gave accurate `Cl_KJ` (`0.9662` at $8^\circ$, `1.9136` at $16^\circ$) but suffered from the classic odd–even checkerboard mode (`Cp_min = -27.76` at $0^\circ$, `-49.84` at $8^\circ$, `Cl_press = 1.0808`).
+- **Remedy & revised run (`scripts\NACA0012Output_afterRevision1.txt`)**: switched `scripts\test_naca0012.py` to the well-conditioned **Hess–Smith** formulation (`sourcepanel2d.sourcepanel` constant sources + one global `vortexpanel2d.vortexpanel` circulation $\gamma$, Kutta condition $v_{t,0} + v_{t,N-1} = 0$, $N = 80$):
+  - `cond(A) = 8.59e+01`, Kutta residual $\le 8.88 \times 10^{-16}$.
+  - $\alpha = 0^\circ$: `Cl_press = 0.0000`, `Cl_KJ = 0.0000`, `Cp_min = -0.4113`.
+  - $\alpha = 8^\circ$: `Cl_press = 0.9611`, `Cl_KJ = 0.9696` (target $0.96\text{–}0.97$), `Cp_min = -4.2163` (target $\approx -4.5$).
+  - $\alpha = 16^\circ$: `Cl_press = 1.9033`, `Cl_KJ = 1.9203` (target $1.91$).
+  - `Cl_press` and `Cl_KJ` agree within **0.88%** across $\alpha = 0^\circ\text{–}16^\circ$. Plots saved in `runs\naca0012_validation\`.
+
+### 8.5 Oscillating NACA 0012 Validation (`scripts\test_naca0012_osc.py`, `testNACA0012_osc.bat`, AGARD-R 702 CT1)
+- **Log**: `scripts\OscillatingNACA0012Outputs.txt` ($\alpha(t) = 2.89^\circ + 2.41^\circ\sin(\omega t)$, $\kappa = \omega c/(2U_\infty) = 0.0808$, $N = 60$, 3 periods, 60 steps/period, $\Delta t = 0.6480$).
+- **Results (period 3)**:
+  - `alpha` $\in [0.48^\circ, 5.30^\circ]$, `Cl_KJ` $\in [0.0991, 0.6004]$ (centered near steady $C_l(2.89^\circ) \approx 0.349$).
+  - Mean $\alpha = 2.89^\circ$: ascending `0.3068`, descending `0.3925` (counter-clockwise hysteresis loop width **`+0.0856`**).
+- Plots saved in `runs\naca0012_osc\` (`naca0012_osc_cl.png`, `naca0012_osc_history.png`).

@@ -1,0 +1,9 @@
+=== Oscillating NACA 0012 (AGARD-R 702 CT1, kappa=0.0808, N=60) ===
+Periods: 3, steps/period: 60, dt: 0.6480
+Period 3 alpha range : [0.48, 5.30] deg
+Period 3 Cl_KJ range : [0.0991, 0.6004]
+Mean alpha ascending : alpha=2.89 deg, Cl=0.3068
+Mean alpha descending: alpha=2.89 deg, Cl=0.3925
+Loop width (desc-asc): +0.0856
+
+Saved naca0012_osc_cl.png and naca0012_osc_history.png
