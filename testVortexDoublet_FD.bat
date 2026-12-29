@@ -1,0 +1,1 @@
+.venv\Scripts\python.exe scripts\test_vortex_doublet.py

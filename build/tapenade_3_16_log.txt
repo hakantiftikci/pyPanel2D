@@ -1,0 +1,57 @@
+=== 1/7: linegeo ===
+Tapenade 3.16 (develop) - 28 Nov 2026 21:53 - Java 25.0.1 Windows 11
+@@ TAPENADE_HOME=C:\Works\libs\tapenade_3.16
+Diff-liveness analysis turned off
+@@ Created ad/tapenade_3.16_raw/AD_line2d\line2d_d.f90 
+Could not open output file ad/tapenade_3.16_raw/AD_line2d\line2d_d.msg~
+@@ Created ad/tapenade_3.16_raw/AD_line2d\line2d_d.msg
+
+=== 2/7: linegeo_d (2nd derivative) ===
+Tapenade 3.16 (develop) - 28 Nov 2026 21:53 - Java 25.0.1 Windows 11
+@@ TAPENADE_HOME=C:\Works\libs\tapenade_3.16
+Command: unit linegeo_d: not found
+Command: Took subroutine linegeo_d0 as default differentiation root
+Diff-liveness analysis turned off
+@@ Created ad/tapenade_3.16_raw/AD_line2d_d\line2d_d_d.f90 
+@@ Created ad/tapenade_3.16_raw/AD_line2d_d\line2d_d_d.msg
+
+=== 3/7: sourcepanel ===
+Tapenade 3.16 (develop) - 28 Nov 2026 21:53 - Java 25.0.1 Windows 11
+@@ TAPENADE_HOME=C:\Works\libs\tapenade_3.16
+(TC33) External procedure panelgeometry_d is not declared
+Diff-liveness analysis turned off
+@@ Created ad/tapenade_3.16_raw/AD_sourcepanel\sourcepanel2d_d.f90 ad/tapenade_3.16_raw/AD_sourcepanel\panelgeometryaux_d.f90 
+@@ Created ad/tapenade_3.16_raw/AD_sourcepanel\sourcepanel2d_d.msg
+
+=== 4/7: doubletpanel ===
+Tapenade 3.16 (develop) - 28 Nov 2026 21:53 - Java 25.0.1 Windows 11
+@@ TAPENADE_HOME=C:\Works\libs\tapenade_3.16
+(TC33) External procedure panelgeometry_d is not declared
+Diff-liveness analysis turned off
+@@ Created ad/tapenade_3.16_raw/AD_doubletpanel\doubletpanel2d_d.f90 ad/tapenade_3.16_raw/AD_doubletpanel\panelgeometryaux_d.f90 
+@@ Created ad/tapenade_3.16_raw/AD_doubletpanel\doubletpanel2d_d.msg
+
+=== 5/7: vortexpanel ===
+Tapenade 3.16 (develop) - 28 Nov 2026 21:53 - Java 25.0.1 Windows 11
+@@ TAPENADE_HOME=C:\Works\libs\tapenade_3.16
+(TC33) External procedure panelgeometry_d is not declared
+Diff-liveness analysis turned off
+@@ Created ad/tapenade_3.16_raw/AD_vortexpanel\vortexpanel2d_d.f90 ad/tapenade_3.16_raw/AD_vortexpanel\panelgeometryaux_d.f90 
+@@ Created ad/tapenade_3.16_raw/AD_vortexpanel\vortexpanel2d_d.msg
+
+=== 6/7: assgen (expect AD09 callback notes) ===
+Tapenade 3.16 (develop) - 28 Nov 2026 21:53 - Java 25.0.1 Windows 11
+@@ TAPENADE_HOME=C:\Works\libs\tapenade_3.16
+Diff-liveness analysis turned off
+@@ Created ad/tapenade_3.16_raw/AD_assgen2d\genass2d_d.f90 
+@@ Created ad/tapenade_3.16_raw/AD_assgen2d\genass2d_d.msg
+
+=== 7/7: superpose (expect AD09 callback notes) ===
+Tapenade 3.16 (develop) - 28 Nov 2026 21:53 - Java 25.0.1 Windows 11
+@@ TAPENADE_HOME=C:\Works\libs\tapenade_3.16
+Diff-liveness analysis turned off
+@@ Created ad/tapenade_3.16_raw/AD_superpose2d\superpose2d_d.f90 
+@@ Created ad/tapenade_3.16_raw/AD_superpose2d\superpose2d_d.msg
+
+Done. Outputs saved in ad\tapenade_3.16_raw\
+Originals remain untouched in ad\tapenade_2.2.2_orig\

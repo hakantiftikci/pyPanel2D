@@ -1,0 +1,9 @@
+(.venv) (base) C:\TMP\SOURCE\merge-Aerodynamics\PANEL\studies\genpanellib_revise>.venv\Scripts\python.exe scripts\test_vortex_doublet.py
+=== 1. Tangent-Mode AD vs. Central Finite Difference (eps = 1e-7) ===
+sourcepanel_d    | vel=[-0.05766936  0.44510622] | |veld - FD|=8.467e-10 | |phid - FD|=2.875e-10
+doubletpanel_d   | vel=[0.03305526 0.423597  ] | |veld - FD|=1.128e-09 | |phid - FD|=6.965e-11
+vortexpanel_d    | vel=[0.44510622 0.05766936] | |veld - FD|=8.467e-10 | |phid - FD|=1.355e-09
+
+=== 2. Linear-Strength Local Routines Sanity Check (no uninit zc) ===
+lindouloc(0, 1, 0.6, 0.4, 1.5) -> u=-0.123709, w=+0.356369, phi=+0.230094
+linvorloc(0, 1, 0.6, 0.4, 1.5) -> u=+0.230094, w=+0.035111, phi=-0.205200

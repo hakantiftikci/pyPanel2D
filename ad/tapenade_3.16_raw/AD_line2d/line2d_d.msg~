@@ -1,0 +1,7 @@
+1 (AD06) Differentiation root procedures (linegeo) have no active input nor output
+2 linegeo: Command: Input variable(s) tangent, length, normal, point have no differentiable influence in linegeo: removed from independents
+3 linegeo: Command: Output variable(s) t, v are not influenced differentiably in linegeo: removed from dependents
+4 linegeo_d: (TC19) Equality test on reals is not reliable
+5 linegeo_d_d: (TC19) Equality test on reals is not reliable
+6 linegeo_d_d: (TC19) Equality test on reals is not reliable
+7 linegeo_d_d: (TC19) Equality test on reals is not reliable
