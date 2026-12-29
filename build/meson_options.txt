@@ -1,0 +1,2 @@
+option('static_runtime', type: 'boolean', value: false,
+       description: 'Statically link MinGW gfortran/gcc runtime libraries into each .pyd extension')
