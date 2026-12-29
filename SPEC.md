@@ -1,0 +1,14 @@
+    - Folder contains (unsteady) 2D panel solver codes written in mixed fortran(->wrapping/extending to python) and python
+        - development approach is:
+            - basic 2D singularity elements are implemented in fortran (90)
+            - tapenade AD tool is used to obtain (forward) differentiated codes of those *.f90 codes (results are stored in AD_... folders to refer to details of tapenade calls later, if required)
+            - note that since differentiation of functions involving pos,dpos,ddpos input arguments yields overlapping input arguments in differentiated code, some care must be ...
+            - having basic singularity elements implemented, F2PY is used to generate extension modules, together with top-level functions like, assembly etc.
+            - then all framework is tested on sample motions in python scripts like "scr..."
+    - Aim of this specification is to further analyse the logic, theory and structure/framework through AI agents, with purpose of revising, de-cluttering, re-organizing codes and folders. Fundamental steps for AI may involve:
+        - AI agent(s) understand folder structure
+        - AI agent(s) reads and understands the code, while analysing (looking for) possible flaws and deficiencies
+        - AI prepares and writes THEORY2CODE.md which summarizes basic functions, signatures followed along with the theory (formulas etc in LaTeX), at this stage AI agent(s) may ask unclear points to human user
+        - prepares a plan for folder and code re-structuring, auditing follows with human user. Re-organization (plan) should not modify the current form, instead new format should be created in a new folder named "./AIrevised" Tools etc can be placed in separate directories but in a way that they still function correctly
+        - revision may be executed in two stages, 1st folder re-structuring and then code revision, plans may be prepared accordingly. Plans should be audited with human user. Related task steps may be written to TASKFOLDER.md and TASKCODE.md
+        - throughout this audit make sure not to overwrite original content. This may be postponed to a later AI task. 
