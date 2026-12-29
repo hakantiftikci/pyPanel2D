@@ -1,0 +1,107 @@
+! ______________________ DOUBLET ______________________
+	
+subroutine DOUBLETPANEL(G, nG, MU, nMU, P, VEL, PHI)
+    implicit none
+	integer, intent(in) :: nG, nMU
+	real*8, intent(in)  :: G(nG,2)
+	real*8, intent(in)  :: MU(nMU)
+	real*8, intent(in) :: P(2)
+	real*8, intent(out) :: VEL(2)
+	real*8, intent(out) :: PHI
+	
+	!subroutine CONDOU(x1,z1,x2,z2,x,z,mu,u,w,phi)
+	call CONDOU(G(1,1),G(1,2),G(2,1),G(2,2),P(1),P(2),MU(1),VEL(1),VEL(2),PHI);
+end subroutine DOUBLETPANEL
+	
+subroutine CONDOULOC(x1,x2,x,z,mu,u,w,phi)
+	implicit none
+	real*8, intent(in) :: x1,x2,mu
+	real*8, intent(in) :: x,z  ! dimension(:), 
+	real*8, intent(out) :: u,w,phi
+
+	real*8 :: pi
+	common /constants/ pi
+
+	real*8 :: fac,r1sqr,r2sqr,theta1,theta2
+
+	fac = mu/(2*pi)
+
+	theta1 = atan2(z,x-x1)
+	theta2 = atan2(z,x-x2)
+
+	r1sqr = (x-x1)**2+z**2
+	r2sqr = (x-x2)**2+z**2
+
+	if ((r1sqr==0.0) .or. (r2sqr==0.0)) then
+		u = 0
+		w = 0
+		phi = 0
+		return
+	end if
+
+	u = -fac*(z/r1sqr-z/r2sqr)
+	w = +fac*((x-x1)/r1sqr-(x-x2)/r2sqr)
+
+	phi = -fac*(theta2-theta1)
+end subroutine CONDOULOC
+
+subroutine LINDOULOC(x1,x2,x,z,mu1,u,w,phi)
+	! computes potential and velocity due to linear variation of doublet (mu1*x)
+	implicit none
+	real*8, intent(in) :: x1,x2,mu1
+	real*8, intent(in) :: x,z  ! dimension(:), 
+	real*8, intent(out) :: u,w,phi
+
+	real*8 :: pi
+	common /constants/ pi
+
+	real*8 :: fac,r1sqr,r2sqr,theta1,theta2,zc
+
+	fac = mu1/(4*pi)
+
+	r1sqr = (x-x1)**2+z**2
+	r2sqr = (x-x2)**2+z**2
+
+	if ((r1sqr==0.0) .or. (r2sqr==0.0)) then
+		u = 0
+		w = 0
+		phi = 0
+		return
+	end if
+
+	theta1 = atan2(zc,x-x1)
+	theta2 = atan2(zc,x-x2)
+
+	u = -2*fac*(theta2-theta1)+mu1*x2*z/(2*pi*r2sqr)
+	w = -fac*log(r2sqr/r1sqr)+2*fac*x1*(x-x1)/r1sqr-2*fac*x2*(x-x2)/r2sqr
+
+	phi = fac*(2*x*(theta2-theta1)+z*log(r2sqr/r1sqr))
+end subroutine LINDOULOC
+
+subroutine CONDOU(x1,z1,x2,z2,x,z,mu,u,w,phi)
+	implicit none
+	real*8, intent(in) :: x1,z1,x2,z2,x,z,mu
+	real*8, intent(out) :: u,w,phi
+	real*8 :: e1(2),e2(2),delta(2),xp,zp,up,wp,velglob(2)
+
+	real*8 :: mp(2),L
+
+	call panelgeometry(x1,z1,x2,z2,e1,e2,mp,L)
+
+	!delta = (/ x-x1, z-z1 /)
+	delta(1) = x-x1
+	delta(2) = z-z1
+
+	!xp = dot_product(delta, e1)
+	!zp = dot_product(delta, e2)
+	xp = delta(1)*e1(1)+delta(2)*e1(2)
+	zp = delta(1)*e2(1)+delta(2)*e2(2)
+	
+	call CONDOULOC(0.d0,L,xp,zp,mu,up,wp,phi)
+
+	velglob = up*e1+wp*e2
+
+	u = velglob(1)
+	w = velglob(2)	
+end subroutine CONDOU
+

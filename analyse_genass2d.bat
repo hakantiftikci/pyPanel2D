@@ -1,0 +1,1 @@
+f2py -m genass2d -h genass2d.pyf --overwrite-signature genass2d.f90

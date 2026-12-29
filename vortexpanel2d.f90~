@@ -1,0 +1,109 @@
+! ______________________ VORTEX ______________________
+subroutine VORTEXPANEL(G, nG, GAMMA, nGAMMA, P, VEL, PHI)
+    implicit none
+	integer, intent(in) :: nG, nGAMMA
+	real*8, intent(in)  :: G(nG,2)
+	real*8, intent(in)  :: GAMMA(nGAMMA)
+	real*8, intent(in) :: P(2)
+	real*8, intent(out) :: VEL(2)
+	real*8, intent(out) :: PHI
+	
+	!subroutine CONVOR(x1,z1,x2,z2,x,z,gamma,u,w,phi)
+	call CONVOR(G(1,1),G(1,2),G(2,1),G(2,2),P(1),P(2),GAMMA(1),VEL(1),VEL(2),PHI);
+end subroutine VORTEXPANEL
+
+subroutine CONVORLOC(x1,x2,x,z,gamma,u,w,phi)
+	implicit none
+	real*8, intent(in) :: x1,x2,gamma
+	real*8, intent(in) :: x,z  ! dimension(:), 
+	real*8, intent(out) :: u,w,phi
+
+	real*8 :: pi
+	common /constants/ pi
+
+
+	real*8 :: fac,r1sqr,r2sqr,theta1,theta2,zc
+
+	fac = gamma/(2*pi)
+
+	theta1 = atan2(zc,x-x1)
+	theta2 = atan2(zc,x-x2)
+
+	r1sqr = (x-x1)**2+zc**2
+	r2sqr = (x-x2)**2+zc**2
+
+	if ((r1sqr==0.0) .or. (r2sqr==0.0)) then
+		u = 0
+		w = 0
+		phi = 0
+		return
+	end if
+
+	u = +fac*(theta2-theta1)
+	w = +fac*(log(r2sqr/r1sqr))/2.0
+
+	phi = -fac*((x-x1)*theta1-(x-x2)*theta2+(z/2.0)*log(r1sqr/r2sqr))
+
+end subroutine CONVORLOC
+
+subroutine LINVORLOC(x1,x2,x,z,gamma1,u,w,phi)
+	! computes potential and velocity due to linear variation of doublet (mu1*x)
+	implicit none
+	real*8, intent(in) :: x1,x2,gamma1
+	real*8, intent(in) :: x,z  ! dimension(:), 
+	real*8, intent(out) :: u,w,phi
+
+	real*8 :: pi
+	common /constants/ pi
+
+	real*8 :: fac,r1sqr,r2sqr,theta1,theta2,zc
+
+	fac = gamma1/(4*pi)
+
+	r1sqr = (x-x1)**2+z**2
+	r2sqr = (x-x2)**2+z**2
+
+	if ((r1sqr==0.0) .or. (r2sqr==0.0)) then
+		u = 0
+		w = 0
+		phi = 0
+		return
+	end if
+
+	theta1 = atan2(zc,x-x1)
+	theta2 = atan2(zc,x-x2)
+
+	u = -fac*(z*log(r1sqr/r2sqr)-2*x*(theta2-theta1))
+	w = -2*fac*(x*log(r1sqr/r2sqr)/2.0+(x1-x2)+z*(theta2-theta1))
+
+	phi = -2*fac*(x*z*log(r1sqr/r2sqr)/2.0+z*(x1-x2)/2.0+(x**2-x1**2-z**2)*theta1/2.0-(x**2-x2**2-z**2)*theta2/2.0)
+end subroutine LINVORLOC
+
+subroutine CONVOR(x1,z1,x2,z2,x,z,gamma,u,w,phi)
+	implicit none
+	real*8, intent(in) :: x1,z1,x2,z2,x,z,gamma
+	real*8, intent(out) :: u,w,phi
+	real*8 :: e1(2),e2(2),delta(2),xp,zp,up,wp,velglob(2)
+
+
+	real*8 :: mp(2),L
+
+	call panelgeometry(x1,z1,x2,z2,e1,e2,mp,L)
+
+	!delta = (/ x-x1, z-z1 /)
+	delta(1) = x-x1
+	delta(2) = z-z1
+
+	!xp = dot_product(delta, e1)
+	!zp = dot_product(delta, e2)
+	xp = delta(1)*e1(1)+delta(2)*e1(2)
+	zp = delta(1)*e2(1)+delta(2)*e2(2)
+
+	call CONVORLOC(0.d0,L,xp,zp,gamma,up,wp,phi)
+
+	velglob = up*e1+wp*e2
+
+	u = velglob(1)
+	w = velglob(2)	
+end subroutine CONVOR
+

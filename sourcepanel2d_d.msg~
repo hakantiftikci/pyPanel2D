@@ -1,0 +1,11 @@
+1 sourcepanel: (DF02) Potential aliasing in calling function consou, between arguments 8 9 
+2 sourcepanel: (DF02) Potential aliasing in calling function consou, between arguments 1 2 3 4 
+3 linsouloc: (TC19) Equality test on reals is not reliable
+4 linsouloc: (TC19) Equality test on reals is not reliable
+5 consou: (AD09) Please provide a differential of function panelgeometry for arguments Arg1=(in;out) Arg2=(in;out) Arg3=(in) Arg4=(in) Arg5=(in;out) Arg6=(in;out) Arg8=(in;out)
+6 consou: (TC33) External procedure panelgeometry is not declared
+7 consou: (TC30) Type mismatch in argument 1 of procedure consouloc, was REAL*8, is here DOUBLE PRECISION
+8 consouloc: (TC19) Equality test on reals is not reliable
+9 consouloc: (TC19) Equality test on reals is not reliable
+10 consouloc: (TC19) Equality test on reals is not reliable
+11 consouloc: (TC19) Equality test on reals is not reliable

@@ -1,0 +1,134 @@
+!    -*- f90 -*-
+! Note: the context of this file is case sensitive.
+
+!python module assgen__user__routines 
+!    interface assgen_user_interface 
+!        subroutine fgeometry(gloaded,dgloaded,nnodeperloaded,tloaded,dtloaded,lloaded,dlloaded,colloc,dcolloc,tanloaded,dtanloaded,norloaded,dnorloaded) ! in :genass2d:genass2d.f90:assgen:unknown_interface
+!            real*8 dimension(nnodeperloaded,2) :: gloaded
+!            real*8 dimension(nnodeperloaded,2),depend(nnodeperloaded) :: dgloaded
+!            integer optional,intent(in),check(shape(gloaded,0)==nnodeperloaded),depend(gloaded) :: nnodeperloaded=shape(gloaded,0)
+!            real*8 intent(in) :: tloaded
+!            real*8 intent(in) :: dtloaded
+!            real*8 :: lloaded
+!            real*8 :: dlloaded
+!            real*8 dimension(2) :: colloc
+!            real*8 dimension(2) :: dcolloc
+!            real*8 dimension(2) :: tanloaded
+!            real*8 dimension(2) :: dtanloaded
+!            real*8 dimension(2) :: norloaded
+!            real*8 dimension(2) :: dnorloaded
+!        end subroutine fgeometry
+!        subroutine finfluence(gloader,nnodeperloader,panelsigma,nsigmaperloader,oscolloc,indvel,indphi) ! in :genass2d:genass2d.f90:assgen:unknown_interface
+!            real*8 dimension(nnodeperloader,2) :: gloader
+!            integer optional,intent(in),check(shape(gloader,0)==nnodeperloader),depend(gloader) :: nnodeperloader=shape(gloader,0)
+!            real*8 dimension(nsigmaperloader) :: panelsigma
+!            integer optional,intent(in),check(len(panelsigma)>=nsigmaperloader),depend(panelsigma) :: nsigmaperloader=len(panelsigma)
+!            real*8 dimension(2) :: oscolloc
+!            real*8 dimension(2) :: indvel
+!            real*8 dimension(2) :: indphi
+!        end subroutine finfluence
+!    end interface assgen_user_interface
+!end python module assgen__user__routines
+python module assgen_d__user__routines 
+    interface assgen_d_user_interface 
+        subroutine finfluence_d(gloader,gloaderd,nnodeperloader,panelsigma,panelsigmad,nsigmaperloader,oscolloc,oscollocd,indvel,indveld,indphi,indphid) ! in :genass2d:genass2d.f90:assgen_d:unknown_interface
+            real*8 dimension(nnodeperloader,2), intent(in) :: gloader
+            real*8 dimension(nnodeperloader,2),depend(nnodeperloader), intent(in) :: gloaderd
+            integer optional,intent(in),check(shape(gloader,0)==nnodeperloader),depend(gloader) :: nnodeperloader=shape(gloader,0)
+            real*8 dimension(nsigmaperloader), intent(in) :: panelsigma
+            real*8 dimension(nsigmaperloader),depend(nsigmaperloader), intent(in) :: panelsigmad
+            integer optional,intent(in),check(len(panelsigma)>=nsigmaperloader),depend(panelsigma) :: nsigmaperloader=len(panelsigma)
+            real*8 dimension(2), intent(in) :: oscolloc
+            real*8 dimension(2), intent(in) :: oscollocd
+            real*8 dimension(2), intent(out) :: indvel
+            real*8 dimension(2), intent(out) :: indveld
+            real*8 dimension(2), intent(out) :: indphi
+            real*8 dimension(2), intent(out)	 :: indphid
+        end subroutine finfluence_d
+        subroutine fgeometry_d(gloaded,gloadedd,dgloaded,dgloadedd,nnodeperloaded,tloaded,tloadedd,dtloaded,dtloadedd,lloaded,dlloaded,dlloadedd,colloc,dcolloc,dcollocd,tanloaded,dtanloaded,dtanloadedd,norloaded,dnorloaded,dnorloadedd) ! in :genass2d:genass2d.f90:assgen_d:unknown_interface
+            real*8 dimension(nnodeperloaded,2),intent(in) :: gloaded
+            real*8 dimension(nnodeperloaded,2),depend(nnodeperloaded),intent(in) :: gloadedd
+            real*8 dimension(nnodeperloaded,2),depend(nnodeperloaded),intent(in) :: dgloaded
+            real*8 dimension(nnodeperloaded,2),depend(nnodeperloaded),intent(in) :: dgloadedd
+            integer optional,intent(in),check(shape(gloaded,0)==nnodeperloaded),depend(gloaded) :: nnodeperloaded=shape(gloaded,0)
+            real*8 intent(in) :: tloaded
+            real*8 intent(in) :: tloadedd
+            real*8 intent(in) :: dtloaded
+            real*8 intent(in) :: dtloadedd
+            real*8 intent(out) :: lloaded
+            real*8 intent(out) :: dlloaded
+            real*8 intent(out) :: dlloadedd
+            real*8 dimension(2),intent(out) :: colloc
+            real*8 dimension(2),intent(out) :: dcolloc
+            real*8 dimension(2),intent(out) :: dcollocd
+            real*8 dimension(2),intent(out) :: tanloaded
+            real*8 dimension(2),intent(out) :: dtanloaded
+            real*8 dimension(2),intent(out) :: dtanloadedd
+            real*8 dimension(2),intent(out) :: norloaded
+            real*8 dimension(2),intent(out) :: dnorloaded
+            real*8 dimension(2),intent(out) :: dnorloadedd
+        end subroutine fgeometry_d
+    end interface assgen_d_user_interface
+end python module assgen_d__user__routines
+python module genass2d ! in 
+    interface  ! in :genass2d
+!        subroutine assgen(nodes,dnodes,nnodes,connect,nconnect,nmaxnodeperpanel,nnodeperloader,nnodeperloaded,iloaded,iloader,nloaded,nloader,tloaded,dtloaded,sigma,nsigmaperloader,fgeometry,finfluence,perturbtan,perturbnor,a,b) ! in :genass2d:genass2d.f90
+!            use assgen__user__routines
+!            real*8 dimension(nnodes,2),intent(in) :: nodes
+!            real*8 dimension(nnodes,2),intent(in),depend(nnodes) :: dnodes
+!            integer optional,intent(in),check(shape(nodes,0)==nnodes),depend(nodes) :: nnodes=shape(nodes,0)
+!            integer dimension(nconnect,nmaxnodeperpanel),intent(in) :: connect
+!            integer optional,intent(in),check(shape(connect,0)==nconnect),depend(connect) :: nconnect=shape(connect,0)
+!            integer optional,intent(in),check(shape(connect,1)==nmaxnodeperpanel),depend(connect) :: nmaxnodeperpanel=shape(connect,1)
+!            integer intent(in) :: nnodeperloader
+!            integer intent(in) :: nnodeperloaded
+!            integer dimension(nloaded),intent(in) :: iloaded
+!            integer dimension(nloader),intent(in) :: iloader
+!            integer optional,intent(in),check(len(iloaded)>=nloaded),depend(iloaded) :: nloaded=len(iloaded)
+!            integer optional,intent(in),check(len(iloader)>=nloader),depend(iloader) :: nloader=len(iloader)
+!            real*8 intent(in) :: tloaded
+!            real*8 intent(in) :: dtloaded
+!            real*8 dimension(nloader,nsigmaperloader),intent(in),depend(nloader) :: sigma
+!            integer optional,intent(in),check(shape(sigma,1)==nsigmaperloader),depend(sigma) :: nsigmaperloader=shape(sigma,1)
+!            external fgeometry
+!            external finfluence
+!            real*8 intent(in) :: perturbtan
+!            real*8 intent(in) :: perturbnor
+!            real*8 dimension(nloaded,nloader*nsigmaperloader),intent(out),depend(nloaded,nloader,nsigmaperloader) :: a
+!            real*8 dimension(nloaded),intent(out),depend(nloaded) :: b
+!        end subroutine assgen
+        subroutine assgen_d(nodes,nodesd,dnodes,dnodesd,nnodes,connect,nconnect,nmaxnodeperpanel,nnodeperloader,nnodeperloaded,iloaded,iloader,nloaded,nloader,tloaded,dtloaded,sigma,sigmad,nsigmaperloader,fgeometry_d,finfluence_d,perturbtan,perturbnor,a,ad,b,bd) ! in :genass2d:genass2d.f90
+            use assgen_d__user__routines
+            real*8 dimension(nnodes,2),intent(in) :: nodes
+            real*8 dimension(nnodes,2),intent(in),depend(nnodes) :: nodesd
+            real*8 dimension(nnodes,2),intent(in),depend(nnodes) :: dnodes
+            real*8 dimension(nnodes,2),intent(in),depend(nnodes) :: dnodesd
+            integer optional,intent(in),check(shape(nodes,0)==nnodes),depend(nodes) :: nnodes=shape(nodes,0)
+            integer dimension(nconnect,nmaxnodeperpanel),intent(in) :: connect
+            integer optional,intent(in),check(shape(connect,0)==nconnect),depend(connect) :: nconnect=shape(connect,0)
+            integer optional,intent(in),check(shape(connect,1)==nmaxnodeperpanel),depend(connect) :: nmaxnodeperpanel=shape(connect,1)
+            integer intent(in) :: nnodeperloader
+            integer intent(in) :: nnodeperloaded
+            integer dimension(nloaded),intent(in) :: iloaded
+            integer dimension(nloader),intent(in) :: iloader
+            integer optional,intent(in),check(len(iloaded)>=nloaded),depend(iloaded) :: nloaded=len(iloaded)
+            integer optional,intent(in),check(len(iloader)>=nloader),depend(iloader) :: nloader=len(iloader)
+            real*8 intent(in) :: tloaded
+            real*8 intent(in) :: dtloaded
+            real*8 dimension(nloader,nsigmaperloader),intent(in),depend(nloader) :: sigma
+            real*8 dimension(nloader,nsigmaperloader),intent(in),depend(nloader,nsigmaperloader) :: sigmad
+            integer optional,intent(in),check(shape(sigma,1)==nsigmaperloader),depend(sigma) :: nsigmaperloader=shape(sigma,1)
+            external fgeometry_d
+            external finfluence_d
+            real*8 intent(in) :: perturbtan
+            real*8 intent(in) :: perturbnor
+            real*8 dimension(nloaded,nloader*nsigmaperloader),intent(out),depend(nloaded,nloader,nsigmaperloader) :: a
+            real*8 dimension(nloaded,nloader*nsigmaperloader),intent(out),depend(nloaded,nloader,nsigmaperloader) :: ad
+            real*8 dimension(nloaded),intent(out),depend(nloaded) :: b
+            real*8 dimension(nloaded),intent(out),depend(nloaded) :: bd
+        end subroutine assgen_d 
+    end interface 
+end python module genass2d
+
+! This file was auto-generated with f2py (version:2_4422).
+! See http://cens.ioc.ee/projects/f2py2e/

@@ -1,0 +1,82 @@
+!    -*- f90 -*-
+! Note: the context of this file is case sensitive.
+
+python module superpose__user__routines 
+!    interface superpose_user_interface 
+!        subroutine finfluence(g,nnodeperpanel,s,nsigmaperpanel,probloc,delvel,delphi) ! in :superpose2d:superpose2d.f90:superpose:unknown_interface
+!            real*8 dimension(nnodeperpanel,2) :: g
+!            integer optional,intent(in),check(shape(g,0)==nnodeperpanel),depend(g) :: nnodeperpanel=shape(g,0)
+!            real*8 dimension(nsigmaperpanel) :: s
+!            integer optional,intent(in),check(len(s)>=nsigmaperpanel),depend(s) :: nsigmaperpanel=len(s)
+!            real*8 dimension(2) :: probloc
+!            real*8 dimension(2) :: delvel
+!            real*8 :: delphi
+!        end subroutine finfluence
+!    end interface superpose_user_interface
+!end python module superpose__user__routines
+python module superpose_d__user__routines 
+    interface superpose_d_user_interface 
+        subroutine finfluence_d(g,gd,nnodeperpanel,s,sd,nsigmaperpanel,probloc,problocd,delvel,delveld,delphi,delphid) ! in :superpose2d:superpose2d.f90:superpose_d:unknown_interface
+            real*8 dimension(nnodeperpanel,2) :: g
+            real*8 dimension(nnodeperpanel,2),depend(nnodeperpanel) :: gd
+            integer optional,intent(in),check(shape(g,0)==nnodeperpanel),depend(g) :: nnodeperpanel=shape(g,0)
+            real*8 dimension(nsigmaperpanel) :: s
+            real*8 dimension(nsigmaperpanel),depend(nsigmaperpanel) :: sd
+            integer optional,intent(in),check(len(s)>=nsigmaperpanel),depend(s) :: nsigmaperpanel=len(s)
+            real*8 dimension(2) :: probloc
+            real*8 dimension(2) :: problocd
+            real*8 dimension(2) :: delvel
+            real*8 dimension(2) :: delveld
+            real*8 :: delphi
+            real*8 :: delphid
+        end subroutine finfluence_d
+    end interface superpose_d_user_interface
+end python module superpose_d__user__routines
+python module superpose2d ! in 
+    interface  ! in :superpose2d
+        subroutine superpose(finfluence,nodes,nnode,connect,nconnect,nmaxnodeperpanel,iloader,nloader,sigma,nsigmaperpanel,prob,nprob,vel,phi,nnodeperpanel) ! in :superpose2d:superpose2d.f90
+            use superpose__user__routines
+            external finfluence
+            real*8 dimension(nnode,2),intent(in) :: nodes
+            integer optional,intent(in),check(shape(nodes,0)==nnode),depend(nodes) :: nnode=shape(nodes,0)
+            integer dimension(nconnect,nmaxnodeperpanel),intent(in) :: connect
+            integer optional,intent(in),check(shape(connect,0)==nconnect),depend(connect) :: nconnect=shape(connect,0)
+            integer optional,intent(in),check(shape(connect,1)==nmaxnodeperpanel),depend(connect) :: nmaxnodeperpanel=shape(connect,1)
+            integer dimension(nloader),intent(in) :: iloader
+            integer optional,intent(in),check(len(iloader)>=nloader),depend(iloader) :: nloader=len(iloader)
+            real*8 dimension(nloader,nsigmaperpanel),intent(in),depend(nloader) :: sigma
+            integer optional,intent(in),check(shape(sigma,1)==nsigmaperpanel),depend(sigma) :: nsigmaperpanel=shape(sigma,1)
+            real*8 dimension(nprob,2),intent(in) :: prob
+            integer optional,intent(in),check(shape(prob,0)==nprob),depend(prob) :: nprob=shape(prob,0)
+            real*8 dimension(nprob,2),intent(out),depend(nprob) :: vel
+            real*8 dimension(nprob),intent(out),depend(nprob) :: phi
+            integer intent(in) :: nnodeperpanel
+        end subroutine superpose
+        subroutine superpose_d(finfluence_d,nodes,nodesd,nnode,connect,nconnect,nmaxnodeperpanel,iloader,nloader,sigma,sigmad,nsigmaperpanel,prob,probd,nprob,vel,veld,phi,phid,nnodeperpanel) ! in :superpose2d:superpose2d.f90
+            use superpose_d__user__routines
+            external finfluence_d
+            real*8 dimension(nnode,2),intent(in) :: nodes
+            real*8 dimension(nnode,2),intent(in),depend(nnode) :: nodesd
+            integer optional,intent(in),check(shape(nodes,0)==nnode),depend(nodes) :: nnode=shape(nodes,0)
+            integer dimension(nconnect,nmaxnodeperpanel),intent(in) :: connect
+            integer optional,intent(in),check(shape(connect,0)==nconnect),depend(connect) :: nconnect=shape(connect,0)
+            integer optional,intent(in),check(shape(connect,1)==nmaxnodeperpanel),depend(connect) :: nmaxnodeperpanel=shape(connect,1)
+            integer dimension(nloader),intent(in) :: iloader
+            integer optional,intent(in),check(len(iloader)>=nloader),depend(iloader) :: nloader=len(iloader)
+            real*8 dimension(nloader,nsigmaperpanel),intent(in),depend(nloader) :: sigma
+            real*8 dimension(nloader,nsigmaperpanel),intent(in),depend(nloader,nsigmaperpanel) :: sigmad
+            integer optional,intent(in),check(shape(sigma,1)==nsigmaperpanel),depend(sigma) :: nsigmaperpanel=shape(sigma,1)
+            real*8 dimension(nprob,2),intent(in) :: prob
+            real*8 dimension(nprob,2),intent(in),depend(nprob) :: probd
+            integer optional,intent(in),check(shape(prob,0)==nprob),depend(prob) :: nprob=shape(prob,0)
+            real*8 dimension(nprob,2),intent(out),depend(nprob) :: vel
+            real*8 dimension(nprob,2),intent(out),depend(nprob) :: veld
+            real*8 dimension(nprob),intent(out),depend(nprob) :: phi
+            real*8 dimension(nprob),intent(out),depend(nprob) :: phid
+            integer intent(in) :: nnodeperpanel
+        end subroutine superpose_d
+    end interface 
+end python module superpose2d
+
+! This file was auto-generated with f2py (version:2_4422).
+! See http://cens.ioc.ee/projects/f2py2e/
