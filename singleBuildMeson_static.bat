@@ -1,0 +1,1 @@
+build\meson_build.bat static > build\meson_static_log.txt 2>&1

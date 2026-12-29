@@ -1,0 +1,425 @@
+=== Configuring build\builddir_static (static_runtime=true) ===
+The Meson build system
+Version: 1.13.1
+Source dir: C:\TMP\SOURCE\merge-Aerodynamics\PANEL\studies\genpanellib_revise\build
+Build dir: C:\TMP\SOURCE\merge-Aerodynamics\PANEL\studies\genpanellib_revise\build\builddir_static
+Build type: native build
+Project name: genpanellib
+Project version: 0.1
+Fortran compiler for the host machine: gfortran (gcc 15.2.0 "GNU Fortran (Rev8, Built by MSYS2 project) 15.2.0")
+Fortran linker for the host machine: gfortran ld.bfd 2.45
+C compiler for the host machine: gcc (gcc 15.2.0 "gcc (Rev8, Built by MSYS2 project) 15.2.0")
+C linker for the host machine: gcc ld.bfd 2.45
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Program python3 found: YES (C:\TMP\SOURCE\merge-Aerodynamics\PANEL\studies\genpanellib_revise\.venv\Scripts\python.exe)
+Run-time dependency python found: YES 3.13
+Compiler for Fortran supports arguments -Wno-tabs: YES 
+Compiler for C supports arguments -fno-strict-aliasing: YES 
+Compiler for Fortran supports link arguments -static-libgfortran: YES 
+Compiler for Fortran supports link arguments -static-libgcc: YES 
+Build targets in project: 12
+
+genpanellib 0.1
+
+  User defined options
+    static_runtime: true
+
+Found ninja-1.13.2.git.kitware.jobserver-pipe-1 at C:\TMP\SOURCE\merge-Aerodynamics\PANEL\studies\genpanellib_revise\.venv\Scripts\ninja.exe
+
+=== Compiling all 6 extensions ===
+ninja: Entering directory `C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/builddir_static'
+[1/51] Generating sourcepanel2d_f2py with a custom command
+Reading fortran codes...
+	Reading file 'C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/sourcepanel2d.f90' (format:free)
+	Reading file 'C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/panelgeometryaux.f90' (format:free)
+	Reading file 'C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/panelgeometry_d.f90' (format:free)
+Post-processing...
+	Block: sourcepanel2d
+			Block: sourcepanel
+			Block: consouloc
+			Block: linsouloc
+			Block: consou
+			Block: sourcepanel_d
+			Block: consou_d
+			Block: consouloc_d
+			Block: panelgeometry
+			Block: panelgeometry_d
+Applying post-processing hooks...
+  character_backward_compatibility_hook
+Post-processing (stage 2)...
+Building modules...
+    Building module "sourcepanel2d"...
+    Generating possibly empty wrappers"
+    Maybe empty "sourcepanel2d-f2pywrappers.f"
+        Constructing wrapper function "sourcepanel"...
+          vel,phi = sourcepanel(g,sigma,p,[ng,nsigma])
+    Generating possibly empty wrappers"
+    Maybe empty "sourcepanel2d-f2pywrappers.f"
+        Constructing wrapper function "consouloc"...
+          u,w,phi = consouloc(x1,x2,x,z,sigma)
+    Generating possibly empty wrappers"
+    Maybe empty "sourcepanel2d-f2pywrappers.f"
+        Constructing wrapper function "linsouloc"...
+          u,w,phi = linsouloc(x1,x2,x,z,sigma1)
+    Generating possibly empty wrappers"
+    Maybe empty "sourcepanel2d-f2pywrappers.f"
+        Constructing wrapper function "consou"...
+          u,w,phi = consou(x1,z1,x2,z2,x,z,sigma)
+    Generating possibly empty wrappers"
+    Maybe empty "sourcepanel2d-f2pywrappers.f"
+        Constructing wrapper function "sourcepanel_d"...
+          vel,veld,phi,phid = sourcepanel_d(g,gd,sigma,sigmad,p,pd,[ng,nsigma])
+    Generating possibly empty wrappers"
+    Maybe empty "sourcepanel2d-f2pywrappers.f"
+        Constructing wrapper function "consou_d"...
+          u,ud,w,wd,phi,phid = consou_d(x1,x1d,z1,z1d,x2,x2d,z2,z2d,x,xd,z,zd,sigma,sigmad)
+    Generating possibly empty wrappers"
+    Maybe empty "sourcepanel2d-f2pywrappers.f"
+        Constructing wrapper function "consouloc_d"...
+          u,ud,w,wd,phi,phid = consouloc_d(x1,x2,x2d,x,xd,z,zd,sigma,sigmad)
+    Generating possibly empty wrappers"
+    Maybe empty "sourcepanel2d-f2pywrappers.f"
+        Constructing wrapper function "panelgeometry"...
+          e1,e2,mp,l = panelgeometry(x1,z1,x2,z2)
+    Generating possibly empty wrappers"
+    Maybe empty "sourcepanel2d-f2pywrappers.f"
+        Constructing wrapper function "panelgeometry_d"...
+          e1,e1d,e2,e2d,mp,l,ld = panelgeometry_d(x1,x1d,z1,z1d,x2,x2d,z2,z2d)
+		Constructing COMMON block support for "constants"...
+		  pi
+		Constructing COMMON block support for "constants_d"...
+		  pid
+    Wrote C/API module "sourcepanel2d" to file ".\sourcepanel2dmodule.c"
+    Fortran 77 wrappers are saved to ".\sourcepanel2d-f2pywrappers.f"
+[2/51] Scanning target "superpose2d.cp313-win_amd64" for modules
+[3/51] Generating line2d_f2py with a custom command
+Reading fortran codes...
+	Reading file 'C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/line2d.f90' (format:free)
+Post-processing...
+	Block: line2d
+			Block: linegeo
+			Block: linegeo_d
+			Block: linegeo_d_d
+Applying post-processing hooks...
+  character_backward_compatibility_hook
+Post-processing (stage 2)...
+Building modules...
+    Building module "line2d"...
+    Generating possibly empty wrappers"
+    Maybe empty "line2d-f2pywrappers.f"
+        Constructing wrapper function "linegeo"...
+          length,point,tangent,normal = linegeo(v,t,[nv])
+    Generating possibly empty wrappers"
+    Maybe empty "line2d-f2pywrappers.f"
+        Constructing wrapper function "linegeo_d"...
+          length,lengthd,point,pointd,tangent,tangentd,normal,normald = linegeo_d(v,vd,t,td,[nv])
+    Generating possibly empty wrappers"
+    Maybe empty "line2d-f2pywrappers.f"
+        Constructing wrapper function "linegeo_d_d"...
+          length,lengthd,lengthdd,point,pointd,pointdd,tangent,tangentd,tangentdd,normal,normald,normaldd = linegeo_d_d(v,vd0,vd,vdd,t,td0,td,tdd,[nv])
+    Wrote C/API module "line2d" to file ".\line2dmodule.c"
+[4/51] Scanning target "line2d.cp313-win_amd64" for modules
+[5/51] Generating superpose2d_f2py with a custom command
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'int'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'int'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+Reading fortran codes...
+	Reading file 'C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/f2py_sig/superpose2dmod.pyf' (format:free)
+crackline: groupcounter=1 groupname={0: '', 1: 'python module', 2: 'python module', 3: 'interface', 4: 'subroutine'}
+crackline: Mismatch of blocks encountered. Trying to fix it by assuming "end" statement.
+Post-processing...
+	Block: superpose__user__routines
+		Block: superpose_d__user__routines
+			Block: superpose_d_user_interface
+				Block: finfluence_d
+		Block: superpose2d
+				Block: superpose_d
+In: C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/f2py_sig/superpose2dmod.pyf:superpose__user__routines:superpose2d:unknown_interface:superpose_d
+get_useparameters: no module superpose_d__user__routines info used by superpose_d
+Applying post-processing hooks...
+  character_backward_compatibility_hook
+Post-processing (stage 2)...
+Building modules...
+    Constructing call-back function "cb_finfluence_d_in_superpose_d__user__routines"
+      def finfluence_d(g,gd,s,sd,probloc,problocd,[nnodeperpanel,nsigmaperpanel]): return delvel,delveld,delphi,delphid
+    Building module "superpose2d"...
+    Generating possibly empty wrappers"
+    Maybe empty "superpose2d-f2pywrappers.f"
+        Constructing wrapper function "superpose_d"...
+          vel,veld,phi,phid = superpose_d(finfluence_d,nodes,nodesd,connect,iloader,sigma,sigmad,prob,probd,nnodeperpanel,[nnode,nconnect,nmaxnodeperpanel,nloader,nsigmaperpanel,nprob,finfluence_d_extra_args])
+    Wrote C/API module "superpose2d" to file ".\superpose2dmodule.c"
+[6/51] Scanning target "genass2d.cp313-win_amd64" for modules
+[7/51] Generating genass2d_f2py with a custom command
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'int'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'int'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'int'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+Reading fortran codes...
+	Reading file 'C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/f2py_sig/genass2dmod.pyf' (format:free)
+Post-processing...
+	Block: assgen_d__user__routines
+		Block: assgen_d_user_interface
+			Block: finfluence_d
+			Block: fgeometry_d
+	Block: genass2d
+			Block: assgen_d
+In: C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/f2py_sig/genass2dmod.pyf:genass2d:unknown_interface:assgen_d
+get_useparameters: no module assgen_d__user__routines info used by assgen_d
+Applying post-processing hooks...
+  character_backward_compatibility_hook
+Post-processing (stage 2)...
+Building modules...
+    Constructing call-back function "cb_finfluence_d_in_assgen_d__user__routines"
+      def finfluence_d(gloader,gloaderd,panelsigma,panelsigmad,oscolloc,oscollocd,[nnodeperloader,nsigmaperloader]): return indvel,indveld,indphi,indphid
+    Constructing call-back function "cb_fgeometry_d_in_assgen_d__user__routines"
+      def fgeometry_d(gloaded,gloadedd,dgloaded,dgloadedd,tloaded,tloadedd,dtloaded,dtloadedd,[nnodeperloaded]): return lloaded,dlloaded,dlloadedd,colloc,dcolloc,dcollocd,tanloaded,dtanloaded,dtanloadedd,norloaded,dnorloaded,dnorloadedd
+    Building module "genass2d"...
+    Generating possibly empty wrappers"
+    Maybe empty "genass2d-f2pywrappers.f"
+        Constructing wrapper function "assgen_d"...
+          a,ad,b,bd = assgen_d(nodes,nodesd,dnodes,dnodesd,connect,nnodeperloader,nnodeperloaded,iloaded,iloader,tloaded,dtloaded,sigma,sigmad,fgeometry_d,finfluence_d,perturbtan,perturbnor,[nnodes,nconnect,nmaxnodeperpanel,nloaded,nloader,nsigmaperloader,fgeometry_d_extra_args,finfluence_d_extra_args])
+    Wrote C/API module "genass2d" to file ".\genass2dmodule.c"
+[8/51] Generating doubletpanel2d_f2py with a custom command
+Reading fortran codes...
+	Reading file 'C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/doubletpanel2d.f90' (format:free)
+	Reading file 'C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/panelgeometryaux.f90' (format:free)
+	Reading file 'C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/panelgeometry_d.f90' (format:free)
+Post-processing...
+	Block: doubletpanel2d
+			Block: doubletpanel
+			Block: condouloc
+			Block: lindouloc
+			Block: condou
+			Block: condouloc_d
+			Block: doubletpanel_d
+			Block: condou_d
+			Block: panelgeometry
+			Block: panelgeometry_d
+Applying post-processing hooks...
+  character_backward_compatibility_hook
+Post-processing (stage 2)...
+Building modules...
+    Building module "doubletpanel2d"...
+    Generating possibly empty wrappers"
+    Maybe empty "doubletpanel2d-f2pywrappers.f"
+        Constructing wrapper function "doubletpanel"...
+          vel,phi = doubletpanel(g,mu,p,[ng,nmu])
+    Generating possibly empty wrappers"
+    Maybe empty "doubletpanel2d-f2pywrappers.f"
+        Constructing wrapper function "condouloc"...
+          u,w,phi = condouloc(x1,x2,x,z,mu)
+    Generating possibly empty wrappers"
+    Maybe empty "doubletpanel2d-f2pywrappers.f"
+        Constructing wrapper function "lindouloc"...
+          u,w,phi = lindouloc(x1,x2,x,z,mu1)
+    Generating possibly empty wrappers"
+    Maybe empty "doubletpanel2d-f2pywrappers.f"
+        Constructing wrapper function "condou"...
+          u,w,phi = condou(x1,z1,x2,z2,x,z,mu)
+    Generating possibly empty wrappers"
+    Maybe empty "doubletpanel2d-f2pywrappers.f"
+        Constructing wrapper function "condouloc_d"...
+          u,ud,w,wd,phi,phid = condouloc_d(x1,x2,x2d,x,xd,z,zd,mu,mud)
+    Generating possibly empty wrappers"
+    Maybe empty "doubletpanel2d-f2pywrappers.f"
+        Constructing wrapper function "doubletpanel_d"...
+          vel,veld,phi,phid = doubletpanel_d(g,gd,mu,mud,p,pd,[ng,nmu])
+    Generating possibly empty wrappers"
+    Maybe empty "doubletpanel2d-f2pywrappers.f"
+        Constructing wrapper function "condou_d"...
+          u,ud,w,wd,phi,phid = condou_d(x1,x1d,z1,z1d,x2,x2d,z2,z2d,x,xd,z,zd,mu,mud)
+    Generating possibly empty wrappers"
+    Maybe empty "doubletpanel2d-f2pywrappers.f"
+        Constructing wrapper function "panelgeometry"...
+          e1,e2,mp,l = panelgeometry(x1,z1,x2,z2)
+    Generating possibly empty wrappers"
+    Maybe empty "doubletpanel2d-f2pywrappers.f"
+        Constructing wrapper function "panelgeometry_d"...
+          e1,e1d,e2,e2d,mp,l,ld = panelgeometry_d(x1,x1d,z1,z1d,x2,x2d,z2,z2d)
+		Constructing COMMON block support for "constants"...
+		  pi
+		Constructing COMMON block support for "constants_d"...
+		  pid
+    Wrote C/API module "doubletpanel2d" to file ".\doubletpanel2dmodule.c"
+    Fortran 77 wrappers are saved to ".\doubletpanel2d-f2pywrappers.f"
+[9/51] Generating vortexpanel2d_f2py with a custom command
+Reading fortran codes...
+	Reading file 'C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/vortexpanel2d.f90' (format:free)
+	Reading file 'C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/panelgeometryaux.f90' (format:free)
+	Reading file 'C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/../src/panelgeometry_d.f90' (format:free)
+Post-processing...
+	Block: vortexpanel2d
+			Block: vortexpanel
+			Block: convorloc
+			Block: linvorloc
+			Block: convor
+			Block: vortexpanel_d
+			Block: convor_d
+			Block: convorloc_d
+			Block: panelgeometry
+			Block: panelgeometry_d
+Applying post-processing hooks...
+  character_backward_compatibility_hook
+Post-processing (stage 2)...
+Building modules...
+    Building module "vortexpanel2d"...
+    Generating possibly empty wrappers"
+    Maybe empty "vortexpanel2d-f2pywrappers.f"
+        Constructing wrapper function "vortexpanel"...
+          vel,phi = vortexpanel(g,gamma,p,[ng,ngamma])
+    Generating possibly empty wrappers"
+    Maybe empty "vortexpanel2d-f2pywrappers.f"
+        Constructing wrapper function "convorloc"...
+          u,w,phi = convorloc(x1,x2,x,z,gamma)
+    Generating possibly empty wrappers"
+    Maybe empty "vortexpanel2d-f2pywrappers.f"
+        Constructing wrapper function "linvorloc"...
+          u,w,phi = linvorloc(x1,x2,x,z,gamma1)
+    Generating possibly empty wrappers"
+    Maybe empty "vortexpanel2d-f2pywrappers.f"
+        Constructing wrapper function "convor"...
+          u,w,phi = convor(x1,z1,x2,z2,x,z,gamma)
+    Generating possibly empty wrappers"
+    Maybe empty "vortexpanel2d-f2pywrappers.f"
+        Constructing wrapper function "vortexpanel_d"...
+          vel,veld,phi,phid = vortexpanel_d(g,gd,gamma,gammad,p,pd,[ng,ngamma])
+    Generating possibly empty wrappers"
+    Maybe empty "vortexpanel2d-f2pywrappers.f"
+        Constructing wrapper function "convor_d"...
+          u,ud,w,wd,phi,phid = convor_d(x1,x1d,z1,z1d,x2,x2d,z2,z2d,x,xd,z,zd,gamma,gammad)
+    Generating possibly empty wrappers"
+    Maybe empty "vortexpanel2d-f2pywrappers.f"
+        Constructing wrapper function "convorloc_d"...
+          u,ud,w,wd,phi,phid = convorloc_d(x1,x2,x2d,x,xd,z,zd,gamma,gammad)
+    Generating possibly empty wrappers"
+    Maybe empty "vortexpanel2d-f2pywrappers.f"
+        Constructing wrapper function "panelgeometry"...
+          e1,e2,mp,l = panelgeometry(x1,z1,x2,z2)
+    Generating possibly empty wrappers"
+    Maybe empty "vortexpanel2d-f2pywrappers.f"
+        Constructing wrapper function "panelgeometry_d"...
+          e1,e1d,e2,e2d,mp,l,ld = panelgeometry_d(x1,x1d,z1,z1d,x2,x2d,z2,z2d)
+		Constructing COMMON block support for "constants"...
+		  pi
+		Constructing COMMON block support for "constants_d"...
+		  pid
+    Wrote C/API module "vortexpanel2d" to file ".\vortexpanel2dmodule.c"
+    Fortran 77 wrappers are saved to ".\vortexpanel2d-f2pywrappers.f"
+[10/51] Compiling C object genass2d.cp313-win_amd64.pyd.p/2cbc020d782a9571b244c0b3df74d6d29dc227fa_site-packages_numpy_f2py_src_fortranobject.c.obj
+[11/51] Generating dynamic dependency information for target "superpose2d.cp313-win_amd64"
+[12/51] Compiling C object sourcepanel2d.cp313-win_amd64.pyd.p/2cbc020d782a9571b244c0b3df74d6d29dc227fa_site-packages_numpy_f2py_src_fortranobject.c.obj
+[13/51] Compiling C object doubletpanel2d.cp313-win_amd64.pyd.p/2cbc020d782a9571b244c0b3df74d6d29dc227fa_site-packages_numpy_f2py_src_fortranobject.c.obj
+[14/51] Compiling C object line2d.cp313-win_amd64.pyd.p/2cbc020d782a9571b244c0b3df74d6d29dc227fa_site-packages_numpy_f2py_src_fortranobject.c.obj
+[15/51] Compiling C object vortexpanel2d.cp313-win_amd64.pyd.p/2cbc020d782a9571b244c0b3df74d6d29dc227fa_site-packages_numpy_f2py_src_fortranobject.c.obj
+[16/51] Generating dynamic dependency information for target "line2d.cp313-win_amd64"
+[17/51] Compiling C object superpose2d.cp313-win_amd64.pyd.p/2cbc020d782a9571b244c0b3df74d6d29dc227fa_site-packages_numpy_f2py_src_fortranobject.c.obj
+[18/51] Generating dynamic dependency information for target "genass2d.cp313-win_amd64"
+[19/51] Scanning target "sourcepanel2d.cp313-win_amd64" for modules
+[20/51] Scanning target "doubletpanel2d.cp313-win_amd64" for modules
+[21/51] Compiling C object line2d.cp313-win_amd64.pyd.p/meson-generated_.._line2dmodule.c.obj
+[22/51] Compiling Fortran object superpose2d.cp313-win_amd64.pyd.p/75a6eefa24f5a2bd4ebb89c06cc3762cc42f8498_genpanellib_revise_build_.._src_superpose2d.f90.obj
+[23/51] Compiling Fortran object line2d.cp313-win_amd64.pyd.p/0d0576c02e755b98d87d6e80dee2def3d181528c_genpanellib_revise_build_.._src_line2d.f90.obj
+[24/51] Scanning target "vortexpanel2d.cp313-win_amd64" for modules
+[25/51] Compiling C object sourcepanel2d.cp313-win_amd64.pyd.p/meson-generated_.._sourcepanel2dmodule.c.obj
+[26/51] Compiling Fortran object genass2d.cp313-win_amd64.pyd.p/1945c5dd71bdb31519093fc27b2bf26f51b539f0_genpanellib_revise_build_.._src_genass2d.f90.obj
+[27/51] Compiling C object superpose2d.cp313-win_amd64.pyd.p/meson-generated_.._superpose2dmodule.c.obj
+superpose2dmodule.c: In function 'cb_finfluence_d_in_superpose_d__user__routines':
+superpose2dmodule.c:468:12: warning: unused variable 'delphid' [-Wunused-variable]
+  468 |     double delphid=(*delphid_cb_capi);
+      |            ^~~~~~~
+superpose2dmodule.c:467:12: warning: unused variable 'delphi' [-Wunused-variable]
+  467 |     double delphi=(*delphi_cb_capi);
+      |            ^~~~~~
+[28/51] Compiling C object doubletpanel2d.cp313-win_amd64.pyd.p/meson-generated_.._doubletpanel2dmodule.c.obj
+[29/51] Compiling C object vortexpanel2d.cp313-win_amd64.pyd.p/meson-generated_.._vortexpanel2dmodule.c.obj
+[30/51] Generating dynamic dependency information for target "sourcepanel2d.cp313-win_amd64"
+[31/51] Compiling C object genass2d.cp313-win_amd64.pyd.p/meson-generated_.._genass2dmodule.c.obj
+genass2dmodule.c: In function 'cb_fgeometry_d_in_assgen_d__user__routines':
+genass2dmodule.c:475:12: warning: unused variable 'dlloadedd' [-Wunused-variable]
+  475 |     double dlloadedd=(*dlloadedd_cb_capi);
+      |            ^~~~~~~~~
+genass2dmodule.c:474:12: warning: unused variable 'dlloaded' [-Wunused-variable]
+  474 |     double dlloaded=(*dlloaded_cb_capi);
+      |            ^~~~~~~~
+genass2dmodule.c:473:12: warning: unused variable 'lloaded' [-Wunused-variable]
+  473 |     double lloaded=(*lloaded_cb_capi);
+      |            ^~~~~~~
+genass2dmodule.c: In function 'cb_finfluence_d_in_assgen_d__user__routines':
+genass2dmodule.c:848:12: warning: unused variable 'indphid' [-Wunused-variable]
+  848 |     double indphid=(*indphid_cb_capi);
+      |            ^~~~~~~
+genass2dmodule.c:847:12: warning: unused variable 'indphi' [-Wunused-variable]
+  847 |     double indphi=(*indphi_cb_capi);
+      |            ^~~~~~
+[32/51] Generating dynamic dependency information for target "doubletpanel2d.cp313-win_amd64"
+[33/51] Linking target line2d.cp313-win_amd64.pyd
+[34/51] Compiling Fortran object sourcepanel2d.cp313-win_amd64.pyd.p/meson-generated_.._sourcepanel2d-f2pywrappers.f.obj
+[35/51] Generating dynamic dependency information for target "vortexpanel2d.cp313-win_amd64"
+[36/51] Linking target superpose2d.cp313-win_amd64.pyd
+[37/51] Compiling Fortran object sourcepanel2d.cp313-win_amd64.pyd.p/27f20e3db143dce21db7f6711b77cec71c437d08_genpanellib_revise_build_.._src_panelgeometryaux.f90.obj
+[38/51] Compiling Fortran object sourcepanel2d.cp313-win_amd64.pyd.p/584d596cda80e2a9440c6590762227000e40e468_genpanellib_revise_build_.._src_panelgeometry_d.f90.obj
+[39/51] Compiling Fortran object sourcepanel2d.cp313-win_amd64.pyd.p/407e27baf5f49a3b8f337f8b58f93d7d410b62ed_genpanellib_revise_build_.._src_sourcepanel2d.f90.obj
+[40/51] Compiling Fortran object doubletpanel2d.cp313-win_amd64.pyd.p/meson-generated_.._doubletpanel2d-f2pywrappers.f.obj
+[41/51] Compiling Fortran object doubletpanel2d.cp313-win_amd64.pyd.p/27f20e3db143dce21db7f6711b77cec71c437d08_genpanellib_revise_build_.._src_panelgeometryaux.f90.obj
+[42/51] Linking target genass2d.cp313-win_amd64.pyd
+[43/51] Compiling Fortran object vortexpanel2d.cp313-win_amd64.pyd.p/meson-generated_.._vortexpanel2d-f2pywrappers.f.obj
+[44/51] Compiling Fortran object doubletpanel2d.cp313-win_amd64.pyd.p/584d596cda80e2a9440c6590762227000e40e468_genpanellib_revise_build_.._src_panelgeometry_d.f90.obj
+[45/51] Compiling Fortran object vortexpanel2d.cp313-win_amd64.pyd.p/27f20e3db143dce21db7f6711b77cec71c437d08_genpanellib_revise_build_.._src_panelgeometryaux.f90.obj
+[46/51] Compiling Fortran object doubletpanel2d.cp313-win_amd64.pyd.p/903059f912dec0e72e711b4ec0dc053141dccae5_genpanellib_revise_build_.._src_doubletpanel2d.f90.obj
+[47/51] Compiling Fortran object vortexpanel2d.cp313-win_amd64.pyd.p/584d596cda80e2a9440c6590762227000e40e468_genpanellib_revise_build_.._src_panelgeometry_d.f90.obj
+[48/51] Compiling Fortran object vortexpanel2d.cp313-win_amd64.pyd.p/3e9cc6eccabba87b82e3f3873e94c98464428db0_genpanellib_revise_build_.._src_vortexpanel2d.f90.obj
+[49/51] Linking target sourcepanel2d.cp313-win_amd64.pyd
+[50/51] Linking target doubletpanel2d.cp313-win_amd64.pyd
+[51/51] Linking target vortexpanel2d.cp313-win_amd64.pyd
+INFO: autodetecting backend as ninja
+INFO: calculating backend command to run: C:\TMP\SOURCE\merge-Aerodynamics\PANEL\studies\genpanellib_revise\.venv\Scripts\ninja.exe -C C:/TMP/SOURCE/merge-Aerodynamics/PANEL/studies/genpanellib_revise/build/builddir_static
+
+=== Built .pyd files in build\builddir_static ===
+doubletpanel2d.cp313-win_amd64.pyd
+genass2d.cp313-win_amd64.pyd
+line2d.cp313-win_amd64.pyd
+sourcepanel2d.cp313-win_amd64.pyd
+superpose2d.cp313-win_amd64.pyd
+vortexpanel2d.cp313-win_amd64.pyd
+
+=== Verifying imports from build\builddir_static ===
+All 6 Meson extensions imported OK
