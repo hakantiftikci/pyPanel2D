@@ -46,9 +46,9 @@ The body boundary (and optional wake) is discretized into $N$ straight line pane
 
 | Singularity | Strength | Local Velocity $(u, w)$ | Physical Role |
 |---|---|---|---|
-| **Constant Source** (`sourcepanel2d`) | $\sigma$ | $u = \frac{\sigma}{4\pi}\ln\!\frac{r_1^2}{r_2^2},\quad w = \frac{\sigma}{2\pi}(\theta_2 - \theta_1)$ | Thickness / normal-velocity jump |
+| **Constant Source** (`sourcepanel2d`) | $\sigma$ | $u = \frac{\sigma}{4\pi}\ln\frac{r_1^2}{r_2^2},\quad w = \frac{\sigma}{2\pi}(\theta_2 - \theta_1)$ | Thickness / normal-velocity jump |
 | **Constant Doublet** (`doubletpanel2d`) | $\mu$ | Normal-dipole potential jump $\Delta\Phi = \mu$ | Potential jump / wake sheets |
-| **Constant Vortex** (`vortexpanel2d`) | $\gamma$ | $u = \frac{\gamma}{2\pi}(\theta_2 - \theta_1),\quad w = \frac{\gamma}{4\pi}\ln\!\frac{r_2^2}{r_1^2}$ | Circulation & lift generation |
+| **Constant Vortex** (`vortexpanel2d`) | $\gamma$ | $u = \frac{\gamma}{2\pi}(\theta_2 - \theta_1),\quad w = \frac{\gamma}{4\pi}\ln\frac{r_2^2}{r_1^2}$ | Circulation & lift generation |
 
 Here $r_1^2 = (x - x_1)^2 + z^2$, $r_2^2 = (x - x_2)^2 + z^2$, $\theta_1 = \mathrm{atan2}(z, x - x_1)$, and $\theta_2 = \mathrm{atan2}(z, x - x_2)$.
 
@@ -70,13 +70,15 @@ $$\frac{p_\infty - p}{\rho} = \frac{1}{2}|\nabla\Phi|^2 + \frac{\partial\Phi}{\p
 
 Differentiating the linear system $A\sigma = b$ with respect to time gives the exact sensitivity equation for the time rate of change of singularity strengths (**Eq. 19**):
 
-$$\frac{d\sigma}{dt} = A^{-1}\!\left(\frac{db}{dt} - \frac{dA}{dt}\,\sigma\right)$$
+$$\frac{d\sigma}{dt} = A^{-1}\left(\frac{db}{dt} - \frac{dA}{dt}\,\sigma\right)$$
 
 In the code, passing **`probd = 0`** to `superpose_d` evaluates the **Eulerian** derivative $\left.\partial\Phi/\partial t\right|_{\mathbf{x}}$ rather than the moving-probe material derivative $D\Phi/Dt = \partial\Phi/\partial t + \mathbf{V}\cdot\mathbf{v}_{\text{probe}}$.
 
 Pressure integration yields hydrodynamic force (**Eq. 25**):
 
-$$\mathbf{F} = -\rho \int_S \left(\frac{\partial\Phi}{\partial t} + \frac{1}{2}|\nabla\Phi|^2\right)\mathbf{n}\,dS$$
+$$
+\mathbf{F} = -\rho \int_S \left(\frac{\partial\Phi}{\partial t} + \frac{1}{2}|\nabla\Phi|^2\right)\mathbf{n}\,dS
+$$
 
 For an accelerating cylinder of radius $R$ and acceleration $\dot{U}$ in quiescent fluid, this recovers the classical added-mass force $F_x = -\rho \dot{U} \pi R^2$. For an oscillating lifting airfoil (AGARD-R 702 CT1), Kelvin's circulation theorem ($\Gamma_{\text{body}}(t) - \Gamma_{\text{body}}(t-\Delta t) + \Gamma_{\text{wake,new}} = 0$) couples wake vortex shedding to the trailing-edge Kutta condition.
 
@@ -90,15 +92,23 @@ SCT parses the primal Fortran 90 AST, applies the chain rule statement-by-statem
 
 For a constant-strength vortex panel with local coordinates $(x, z)$, length $x_2$ (with $x_1 = 0$), and strength $\gamma$, the primal expressions are:
 
-$$\text{fac} = \frac{\gamma}{2\pi}, \qquad \theta_i = \mathrm{atan2}(z,\, x - x_i), \qquad r_i^2 = (x - x_i)^2 + z^2$$
+$$
+\text{fac} = \frac{\gamma}{2\pi}, \qquad \theta_i = \mathrm{atan2}(z,\, x - x_i), \qquad r_i^2 = (x - x_i)^2 + z^2
+$$
 
-$$u = \text{fac}\,(\theta_2 - \theta_1), \qquad w = \frac{\text{fac}}{2}\ln\!\frac{r_2^2}{r_1^2}, \qquad \phi = -\text{fac}\!\left[(x - x_1)\theta_1 - (x - x_2)\theta_2 + \frac{z}{2}\ln\!\frac{r_1^2}{r_2^2}\right]$$
+$$
+u = \text{fac}\,(\theta_2 - \theta_1), \qquad w = \frac{\text{fac}}{2}\ln\frac{r_2^2}{r_1^2}, \qquad \phi = -\text{fac}\left[(x - x_1)\theta_1 - (x - x_2)\theta_2 + \frac{z}{2}\ln\frac{r_1^2}{r_2^2}\right]
+$$
 
 Differentiating in forward mode gives:
 
-$$\dot{\theta}_i = \frac{\dot{z}(x - x_i) - (\dot{x} - \dot{x}_i)z}{z^2 + (x - x_i)^2}, \qquad \dot{r_i^2} = 2(x - x_i)(\dot{x} - \dot{x}_i) + 2z\dot{z}$$
+$$
+\dot{\theta}_i = \frac{\dot{z}(x - x_i) - (\dot{x} - \dot{x}_i)z}{z^2 + (x - x_i)^2}, \qquad \dot{r_i^2} = 2(x - x_i)(\dot{x} - \dot{x}_i) + 2z\dot{z}
+$$
 
-$$\dot{u} = \dot{\text{fac}}\,(\theta_2 - \theta_1) + \text{fac}\,(\dot{\theta}_2 - \dot{\theta}_1), \qquad \dot{w} = \frac{1}{2}\!\left[\dot{\text{fac}}\ln\!\frac{r_2^2}{r_1^2} + \text{fac}\,\frac{\dot{r_2^2}\,r_1^2 - r_2^2\,\dot{r_1^2}}{r_1^2\,r_2^2}\right]$$
+$$
+\dot{u} = \dot{\text{fac}}\,(\theta_2 - \theta_1) + \text{fac}\,(\dot{\theta}_2 - \dot{\theta}_1), \qquad \dot{w} = \frac{1}{2}\left[\dot{\text{fac}}\ln\frac{r_2^2}{r_1^2} + \text{fac}\,\frac{\dot{r_2^2}\,r_1^2 - r_2^2\,\dot{r_1^2}}{r_1^2\,r_2^2}\right]
+$$
 
 **Primal Fortran (`src/vortexpanel2d.f90`, lines 27–45):**
 
