@@ -9,7 +9,7 @@ A modernized 2D unsteady panel-method solver written in **Fortran 90**, differen
 `Unsteady Panel` is a revised edition of the original 2007–2008 2D unsteady panel library developed for the [**UHUK-2008-078**](https://www.researchgate.net/publication/293251252_OTOMATIK_TUREV_ARACLARI_ve_DURAGAN_OLMAYAN_PANEL_KOD_COZUMLERINE_UYGULAMASI) (also in [UHUK page](https://uhuk.org.tr/bildiri.php/UHUK-2008-078)) conference paper (*Automatic Differentiation for Unsteady Panel Methods*). The original codebase used:
 
 - Fortran 90 geometry, panel-influence (`source`, `doublet`, `vortex`), matrix-assembly, and superposition kernels.
-- **Tapenade 2.2.2 (r1822, May 2007)** to generate exact tangent-mode derivatives (`*_d` and `*_d_d`) for moving bodies, surface velocities, and Eulerian potential time derivatives $\partial \Phi / \partial t$.
+- **Tapenade 2.2.2 (r1822, May 2007)** to generate exact tangent-mode derivatives (`*_d` and `*_d_d`) for moving bodies, surface velocities, and Eulerian potential time derivatives $`\partial \Phi / \partial t`$.
 - Legacy `numpy.distutils` MinGW `.bat` scripts and Python 2 driver scripts.
 
 This revision restructures the repository cleanly, migrates the build to **F2PY + Meson/Ninja** (supporting both dynamic and static MinGW runtime linking), ports all drivers to Python 3 / NumPy 2, fixes high-priority Fortran and AD bugs, regenerates AD code with **Tapenade 3.16**, and validates the solver against the benchmarks in **UHUK-2008-078**.
@@ -38,19 +38,21 @@ genpanellib_revise/
 
 ### Governing Equation & Singularity Elements
 
-For incompressible, inviscid, irrotational flow around a moving 2D body, the velocity potential $\Phi(\mathbf{x}, t)$ satisfies Laplace's equation:
+For incompressible, inviscid, irrotational flow around a moving 2D body, the velocity potential $`\Phi(\mathbf{x}, t)`$ satisfies Laplace's equation:
 
-$$\nabla^2 \Phi = 0, \qquad \mathbf{V} = \nabla \Phi$$
+```math
+\nabla^2 \Phi = 0, \qquad \mathbf{V} = \nabla \Phi
+```
 
-The body boundary (and optional wake) is discretized into $N$ straight line panels. By Green's identity, the disturbance potential is represented by superposing elementary solutions along each panel $[x_1, x_2]$ in its local frame $(x, z)$:
+The body boundary (and optional wake) is discretized into $`N`$ straight line panels. By Green's identity, the disturbance potential is represented by superposing elementary solutions along each panel $`[x_1, x_2]`$ in its local frame $`(x, z)`$:
 
-| Singularity | Strength | Local Velocity $(u, w)$ | Physical Role |
+| Singularity | Strength | Local Velocity $`(u, w)`$ | Physical Role |
 |---|---|---|---|
-| **Constant Source** (`sourcepanel2d`) | $\sigma$ | $u = \frac{\sigma}{4\pi}\ln\frac{r_1^2}{r_2^2},\quad w = \frac{\sigma}{2\pi}(\theta_2 - \theta_1)$ | Thickness / normal-velocity jump |
-| **Constant Doublet** (`doubletpanel2d`) | $\mu$ | Normal-dipole potential jump $\Delta\Phi = \mu$ | Potential jump / wake sheets |
-| **Constant Vortex** (`vortexpanel2d`) | $\gamma$ | $u = \frac{\gamma}{2\pi}(\theta_2 - \theta_1),\quad w = \frac{\gamma}{4\pi}\ln\frac{r_2^2}{r_1^2}$ | Circulation & lift generation |
+| **Constant Source** (`sourcepanel2d`) | $`\sigma`$ | $`u = \frac{\sigma}{4\pi}\ln\frac{r_1^2}{r_2^2},\quad w = \frac{\sigma}{2\pi}(\theta_2 - \theta_1)`$ | Thickness / normal-velocity jump |
+| **Constant Doublet** (`doubletpanel2d`) | $`\mu`$ | Normal-dipole potential jump $`\Delta\Phi = \mu`$ | Potential jump / wake sheets |
+| **Constant Vortex** (`vortexpanel2d`) | $`\gamma`$ | $`u = \frac{\gamma}{2\pi}(\theta_2 - \theta_1),\quad w = \frac{\gamma}{4\pi}\ln\frac{r_2^2}{r_1^2}`$ | Circulation & lift generation |
 
-Here $r_1^2 = (x - x_1)^2 + z^2$, $r_2^2 = (x - x_2)^2 + z^2$, $\theta_1 = \mathrm{atan2}(z, x - x_1)$, and $\theta_2 = \mathrm{atan2}(z, x - x_2)$.
+Here $`r_1^2 = (x - x_1)^2 + z^2`$, $`r_2^2 = (x - x_2)^2 + z^2`$, $`\theta_1 = \mathrm{atan2}(z, x - x_1)`$, and $`\theta_2 = \mathrm{atan2}(z, x - x_2)`$.
 
 All three Fortran panel kernels share a uniform 7-argument interface:
 
@@ -62,53 +64,57 @@ where `S` is `SIGMA`, `MU`, or `GAMMA`.
 
 ### Boundary Conditions & Unsteady Formulation
 
-Enforcing no-penetration on each panel collocation point yields the linear system $A \sigma = b$, where $A$ holds normal-velocity influence coefficients and $b$ encodes the freestream and moving-body surface velocity.
+Enforcing no-penetration on each panel collocation point yields the linear system $`A \sigma = b`$, where $`A`$ holds normal-velocity influence coefficients and $`b`$ encodes the freestream and moving-body surface velocity.
 
-In the **fixed (inertial) frame**, the unsteady Bernoulli equation (**UHUK-2008-078**, Eqs. 3 & 18) relates surface pressure directly to the Eulerian time derivative $\partial\Phi / \partial t$:
+In the **fixed (inertial) frame**, the unsteady Bernoulli equation (**UHUK-2008-078**, Eqs. 3 & 18) relates surface pressure directly to the Eulerian time derivative $`\partial\Phi / \partial t`$:
 
-$$\frac{p_\infty - p}{\rho} = \frac{1}{2}|\nabla\Phi|^2 + \frac{\partial\Phi}{\partial t}$$
+```math
+\frac{p_\infty - p}{\rho} = \frac{1}{2}|\nabla\Phi|^2 + \frac{\partial\Phi}{\partial t}
+```
 
-Differentiating the linear system $A\sigma = b$ with respect to time gives the exact sensitivity equation for the time rate of change of singularity strengths (**Eq. 19**):
+Differentiating the linear system $`A\sigma = b`$ with respect to time gives the exact sensitivity equation for the time rate of change of singularity strengths (**Eq. 19**):
 
-$$\frac{d\sigma}{dt} = A^{-1}\left(\frac{db}{dt} - \frac{dA}{dt}\,\sigma\right)$$
+```math
+\frac{d\sigma}{dt} = A^{-1}\left(\frac{db}{dt} - \frac{dA}{dt}\,\sigma\right)
+```
 
-In the code, passing **`probd = 0`** to `superpose_d` evaluates the **Eulerian** derivative $\left.\partial\Phi/\partial t\right|_{\mathbf{x}}$ rather than the moving-probe material derivative $D\Phi/Dt = \partial\Phi/\partial t + \mathbf{V}\cdot\mathbf{v}_{\text{probe}}$.
+In the code, passing **`probd = 0`** to `superpose_d` evaluates the **Eulerian** derivative $`\left.\partial\Phi/\partial t\right|_{\mathbf{x}}`$ rather than the moving-probe material derivative $`D\Phi/Dt = \partial\Phi/\partial t + \mathbf{V}\cdot\mathbf{v}_{\text{probe}}`$ .
 
 Pressure integration yields hydrodynamic force (**Eq. 25**):
 
-$$
+```math
 \mathbf{F} = -\rho \int_S \left(\frac{\partial\Phi}{\partial t} + \frac{1}{2}|\nabla\Phi|^2\right)\mathbf{n}\,dS
-$$
+```
 
-For an accelerating cylinder of radius $R$ and acceleration $\dot{U}$ in quiescent fluid, this recovers the classical added-mass force $F_x = -\rho \dot{U} \pi R^2$. For an oscillating lifting airfoil (AGARD-R 702 CT1), Kelvin's circulation theorem ($\Gamma_{\text{body}}(t) - \Gamma_{\text{body}}(t-\Delta t) + \Gamma_{\text{wake,new}} = 0$) couples wake vortex shedding to the trailing-edge Kutta condition.
+For an accelerating cylinder of radius $`R`$ and acceleration $`\dot{U}`$ in quiescent fluid, this recovers the classical added-mass force $`F_x = -\rho \dot{U} \pi R^2`$. For an oscillating lifting airfoil (AGARD-R 702 CT1), Kelvin's circulation theorem ($`\Gamma_{\text{body}}(t) - \Gamma_{\text{body}}(t-\Delta t) + \Gamma_{\text{wake,new}} = 0`$) couples wake vortex shedding to the trailing-edge Kutta condition.
 
 ## Automatic Differentiation & Tapenade (SCT)
 
 Rather than approximating time derivatives with finite differences (which suffer from step-size tuning and truncation/cancellation error) or runtime operator overloading, this project uses **Tapenade** in **forward (tangent) mode** via **Source Code Transformation (SCT)**.
 
-SCT parses the primal Fortran 90 AST, applies the chain rule statement-by-statement at compile-generation time, and emits plain, fast, static Fortran 90 source files (`*_d.f90`). Every active variable $x$ receives a companion tangent variable $x_d = \dot{x}$, while passive integer dimensions remain unchanged. Second derivatives (needed for accelerating/deforming boundary normals in `line2d.f90`) are produced by running Tapenade a second time on `LINEGEO_D` to obtain `LINEGEO_D_D`.
+SCT parses the primal Fortran 90 AST, applies the chain rule statement-by-statement at compile-generation time, and emits plain, fast, static Fortran 90 source files (`*_d.f90`). Every active variable $`x`$ receives a companion tangent variable $`x_d = \dot{x}`$, while passive integer dimensions remain unchanged. Second derivatives (needed for accelerating/deforming boundary normals in `line2d.f90`) are produced by running Tapenade a second time on `LINEGEO_D` to obtain `LINEGEO_D_D`.
 
 ### Project Example: `CONVORLOC` → `CONVORLOC_D`
 
-For a constant-strength vortex panel with local coordinates $(x, z)$, length $x_2$ (with $x_1 = 0$), and strength $\gamma$, the primal expressions are:
+For a constant-strength vortex panel with local coordinates $`(x, z)`$, length $`x_2`$ (with $`x_1 = 0`$), and strength $`\gamma`$, the primal expressions are:
 
-$$
+```math
 \text{fac} = \frac{\gamma}{2\pi}, \qquad \theta_i = \mathrm{atan2}(z,\, x - x_i), \qquad r_i^2 = (x - x_i)^2 + z^2
-$$
+```
 
-$$
+```math
 u = \text{fac}\,(\theta_2 - \theta_1), \qquad w = \frac{\text{fac}}{2}\ln\frac{r_2^2}{r_1^2}, \qquad \phi = -\text{fac}\left[(x - x_1)\theta_1 - (x - x_2)\theta_2 + \frac{z}{2}\ln\frac{r_1^2}{r_2^2}\right]
-$$
+```
 
 Differentiating in forward mode gives:
 
-$$
-\dot{\theta}_i = \frac{\dot{z}(x - x_i) - (\dot{x} - \dot{x}_i)z}{z^2 + (x - x_i)^2}, \qquad \dot{r_i^2} = 2(x - x_i)(\dot{x} - \dot{x}_i) + 2z\dot{z}
-$$
+```math
+\dot{\theta}_i = \frac{\dot{z}(x - x_i) - (\dot{x} - \dot{x}_i)z}{z^2 + (x - x_i)^2}, \qquad \dot{(r_i^2)} = 2(x - x_i)(\dot{x} - \dot{x}_i) + 2z\dot{z}
+```
 
-$$
-\dot{u} = \dot{\text{fac}}\,(\theta_2 - \theta_1) + \text{fac}\,(\dot{\theta}_2 - \dot{\theta}_1), \qquad \dot{w} = \frac{1}{2}\left[\dot{\text{fac}}\ln\frac{r_2^2}{r_1^2} + \text{fac}\,\frac{\dot{r_2^2}\,r_1^2 - r_2^2\,\dot{r_1^2}}{r_1^2\,r_2^2}\right]
-$$
+```math
+\dot{u} = \dot{\text{fac}}\,(\theta_2 - \theta_1) + \text{fac}\,(\dot{\theta}_2 - \dot{\theta}_1), \qquad \dot{w} = \frac{1}{2}\left[\dot{\text{fac}}\ln\frac{r_2^2}{r_1^2} + \text{fac}\,\frac{\dot{(r_2^2)}\,r_1^2 - r_2^2\,\dot{(r_1^2)}}{r_1^2\,r_2^2}\right]
+```
 
 **Primal Fortran (`src/vortexpanel2d.f90`, lines 27–45):**
 
@@ -152,7 +158,7 @@ phid = -(facd*((x-x1)*theta1-(x-x2)*theta2+z/2.0*LOG(r1sqr/r2sqr))+&
 phi = -(fac*((x-x1)*theta1-(x-x2)*theta2+z/2.0*LOG(r1sqr/r2sqr)))
 ```
 
-> **Note:** During this revision, missing `z`/`zd` tangent derivative terms were restored in `CONVORLOC_D` (verified against central finite differences to $\sim 10^{-10}$).
+> **Note:** During this revision, missing `z`/`zd` tangent derivative terms were restored in `CONVORLOC_D` (verified against central finite differences to $`\sim 10^{-10}`$).
 
 ## Revisions Performed
 
@@ -232,11 +238,11 @@ flowchart TD
 | Benchmark | Script / Log | Key Result |
 |---|---|---|
 | **Baseline parity** | `scripts/scr2_1.py` | `FC: no differences encountered` vs. `snapshots/runs/set0/forcemoment.dat` |
-| **Added-mass circle** (Eq. 25) | `scripts/test_added_mass.py` / `addedMassTestDump.txt` | `2.168%`–`2.177%` error ($N=60$, $R=1\text{–}10$, $A_0=0\text{–}1$); Eulerian check `3.775e-15` |
+| **Added-mass circle** (Eq. 25) | `scripts/test_added_mass.py` / `addedMassTestDump.txt` | `2.168%`–`2.177%` error ($`N=60`$, $`R=1\text{–}10`$, $`A_0=0\text{–}1`$); Eulerian check `3.775e-15` |
 | **Doublet steady circle** | `scripts/scr2_doublet.py` | Uniform diagonal `9.12075864`; `FX=1.21e-14`, `FY=2.29e-15`, `MOM=-1.12e-16` |
 | **AD finite-difference check** | `scripts/test_vortex_doublet.py` / `vortexDoubletFDtestOutput.txt` | `sourcepanel_d`: `8.47e-10` / `2.88e-10`; `doubletpanel_d`: `1.13e-09` / `6.97e-11`; `vortexpanel_d`: `8.47e-10` / `1.36e-09` |
-| **Steady NACA 0012** (Figs. 2–3) | `scripts/test_naca0012.py` / `NACA0012Output_afterRevision1.txt` | Hess–Smith (`cond=85.9`): $C_l(8^\circ)=0.9611/0.9696$, $C_{p,\min}=-4.2163$, $C_l(16^\circ)=1.9033/1.9203$, Kutta residual $\le 8.88\times 10^{-16}$ |
-| **Oscillating NACA 0012** (Eq. 26 / Fig. 6) | `scripts/test_naca0012_osc.py` / `OscillatingNACA0012Outputs.txt` | $\kappa=0.0808$, period 3: $\alpha \in [0.48^\circ, 5.30^\circ]$, $C_l \in [0.0991, 0.6004]$, CCW loop width `+0.0856` |
+| **Steady NACA 0012** (Figs. 2–3) | `scripts/test_naca0012.py` / `NACA0012Output_afterRevision1.txt` | Hess–Smith (`cond=85.9`): $`C_l(8^\circ)=0.9611/0.9696`$, $`C_{p,\min}=-4.2163`$, $`C_l(16^\circ)=1.9033/1.9203`$, Kutta residual $`\le 8.88\times 10^{-16}`$ |
+| **Oscillating NACA 0012** (Eq. 26 / Fig. 6) | `scripts/test_naca0012_osc.py` / `OscillatingNACA0012Outputs.txt` | $`\kappa=0.0808`$, period 3: $`\alpha \in [0.48^\circ, 5.30^\circ]`$, $`C_l \in [0.0991, 0.6004]`$, CCW loop width `+0.0856` |
 
 ## Building & Running (Windows `cmd.exe`)
 
@@ -265,7 +271,7 @@ The revision workflow was carried out interactively between the repository autho
 
 ### Summary of User Prompts & Decisions
 1. **Repository & planning scope:** Requested safe restructuring (`git mv`, zero deletions, `snapshots\` plural convention), preservation of original Tapenade 2.2.2 outputs alongside Tapenade 3.16, and separation of runtime outputs under `runs\<case>\`.
-2. **Theory confirmation:** Provided all 14 pages of **UHUK-2008-078** (`page_0.png`–`page_13.jpg`) to confirm the fixed-frame Eulerian $\partial\Phi/\partial t$ Bernoulli equation, added-mass benchmark, and NACA 0012 steady/oscillating validation cases.
+2. **Theory confirmation:** Provided all 14 pages of **UHUK-2008-078** (`page_0.png`–`page_13.jpg`) to confirm the fixed-frame Eulerian $`\partial\Phi/\partial t`$ Bernoulli equation, added-mass benchmark, and NACA 0012 steady/oscillating validation cases.
 3. **Environment & `cmd.exe` workflow:** Executed all local Python, Meson/Ninja, and Tapenade 3.16 CLI commands in standard Command Prompt (`cmd.exe`), manually storing static single-`meson.build` binaries in `snapshots\compiled\set3_mesonsingle_static\`, and saved logs (`addedMassTestDump.txt`, `vortexDoubletFDtestOutput.txt`, `NACA0012Output.txt`, `NACA0012Output_afterRevision1.txt`, `OscillatingNACA0012Outputs.txt`, `tapenade_3_16_log.txt`).
 4. **Iterative guidance & review:** Flagged Tapenade CLI `"no input"` / `"no file found"` errors, requested `REVISIONSTEPSANDREMEDIES.md` before follow-up items, approved switching the steady NACA 0012 script to Hess–Smith after diagnosing the vortex-panel checkerboard mode, and requested the Mermaid workflow diagrams and this `README.md`.
 
