@@ -1,4 +1,4 @@
-# genpanellib_revise
+# Unsteady Panel Solver in Python+Fortran+Tapenade 
 
 A modernized 2D unsteady panel-method solver written in **Fortran 90**, differentiated with **Tapenade** (forward/tangent-mode automatic differentiation), compiled into Python C-extensions via **F2PY + Meson**, and driven from **Python 3.13 / NumPy 2**.
 
@@ -6,7 +6,7 @@ A modernized 2D unsteady panel-method solver written in **Fortran 90**, differen
 
 ## Overview & History
 
-`genpanellib_revise` is a revised edition of the original 2007–2008 2D unsteady panel library developed for the **UHUK-2008-078** conference paper (*Automatic Differentiation for Unsteady Panel Methods*). The original codebase used:
+`Unsteady Panel` is a revised edition of the original 2007–2008 2D unsteady panel library developed for the [**UHUK-2008-078**](https://www.researchgate.net/publication/293251252_OTOMATIK_TUREV_ARACLARI_ve_DURAGAN_OLMAYAN_PANEL_KOD_COZUMLERINE_UYGULAMASI) (also in [UHUK page](https://uhuk.org.tr/bildiri.php/UHUK-2008-078)) conference paper (*Automatic Differentiation for Unsteady Panel Methods*). The original codebase used:
 
 - Fortran 90 geometry, panel-influence (`source`, `doublet`, `vortex`), matrix-assembly, and superposition kernels.
 - **Tapenade 2.2.2 (r1822, May 2007)** to generate exact tangent-mode derivatives (`*_d` and `*_d_d`) for moving bodies, surface velocities, and Eulerian potential time derivatives $\partial \Phi / \partial t$.
@@ -50,7 +50,7 @@ The body boundary (and optional wake) is discretized into $N$ straight line pane
 | **Constant Doublet** (`doubletpanel2d`) | $\mu$ | Normal-dipole potential jump $\Delta\Phi = \mu$ | Potential jump / wake sheets |
 | **Constant Vortex** (`vortexpanel2d`) | $\gamma$ | $u = \frac{\gamma}{2\pi}(\theta_2 - \theta_1),\quad w = \frac{\gamma}{4\pi}\ln\!\frac{r_2^2}{r_1^2}$ | Circulation & lift generation |
 
-Here $r_1^2 = (x - x_1)^2 + z^2$, $r_2^2 = (x - x_2)^2 + z^2$, $\theta_1 = \operatorname{atan2}(z, x - x_1)$, and $\theta_2 = \operatorname{atan2}(z, x - x_2)$.
+Here $r_1^2 = (x - x_1)^2 + z^2$, $r_2^2 = (x - x_2)^2 + z^2$, $\theta_1 = \mathrm{atan2}(z, x - x_1)$, and $\theta_2 = \mathrm{atan2}(z, x - x_2)$.
 
 All three Fortran panel kernels share a uniform 7-argument interface:
 
@@ -90,7 +90,7 @@ SCT parses the primal Fortran 90 AST, applies the chain rule statement-by-statem
 
 For a constant-strength vortex panel with local coordinates $(x, z)$, length $x_2$ (with $x_1 = 0$), and strength $\gamma$, the primal expressions are:
 
-$$\text{fac} = \frac{\gamma}{2\pi}, \qquad \theta_i = \operatorname{atan2}(z,\, x - x_i), \qquad r_i^2 = (x - x_i)^2 + z^2$$
+$$\text{fac} = \frac{\gamma}{2\pi}, \qquad \theta_i = \mathrm{atan2}(z,\, x - x_i), \qquad r_i^2 = (x - x_i)^2 + z^2$$
 
 $$u = \text{fac}\,(\theta_2 - \theta_1), \qquad w = \frac{\text{fac}}{2}\ln\!\frac{r_2^2}{r_1^2}, \qquad \phi = -\text{fac}\!\left[(x - x_1)\theta_1 - (x - x_2)\theta_2 + \frac{z}{2}\ln\!\frac{r_1^2}{r_2^2}\right]$$
 
